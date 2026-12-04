@@ -6,6 +6,7 @@ Licenses can change: check each project before commercial use.
 | Tool | Used for | License (as of Dec 2026, verify) |
 |---|---|---|
 | uv, Python builds from python-build-standalone (only if Python is missing) | Python install | MIT / Apache-2.0; PSF and bundled library licenses |
+| Blender (optional, only if the user chooses it) | 3D effects | GPL; your rendered videos are yours |
 | yt-dlp | download | Unlicense |
 | FFmpeg (system copy, or via static-ffmpeg) | video and audio | LGPL / GPL depending on build |
 | Node.js (system copy, or via nodejs-wheel-binaries) | rendering | MIT |

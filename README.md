@@ -22,6 +22,10 @@ Instagram, TikTok və ya YouTube videosunun linkini və öz videonu verirsən. S
 
 Ətraflı izah: [**Quraşdırma təlimatı**](TELIMAT.md)
 
+## 🧊 3D effektlər (istəyə görə)
+
+Bəyəndiyin videoda 3D elementlər varsa, Style Copy daha yaxşı nəticə üçün pulsuz **Blender** proqramını tövsiyə edir. **Seçim sənindir:** razılaşsan, quraşdırmağa kömək edir; imtina etsən, daha sadə variantla davam edir. Blender böyük yükləmədir və 3D render daha çox vaxt aparır.
+
 ## 🤖 Başqa AI agentləri (yoxlanılmayıb)
 
 Style Copy açıq [Agent Skills](https://agentskills.io/) (`SKILL.md`) formatındadır. Skil yalnız **Claude Code** ilə istifadə olunub. Codex, Cursor, Gemini CLI və ya GitHub Copilot kimi başqa agentlərdə də işləyə bilər, amma **bu hələ yoxlanılmayıb**.
@@ -72,6 +76,8 @@ Skilin öz kodu [MIT lisenziyası](LICENSE) ilə paylaşılır. Quraşdırma zam
 ---
 
 ## English
+
+If a reference video contains 3D elements, the skill recommends the free Blender app and lets you choose whether to use it.
 
 Style Copy is a Claude Code skill that recreates the editing style of a reference social video on your own footage. Download [style-copy.skill](style-copy.skill), drag it into Claude Code and ask Claude to install it. Setup downloads what it needs after asking you once. Tested on macOS only; Windows and Linux are untested.
 

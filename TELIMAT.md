@@ -37,6 +37,10 @@ Və ya sadəcə adi sözlərlə:
 
 3. Bir az gözlə. Claude sənə hazır videonu verəcək.
 
+## 3D effektlər (istəyə görə)
+
+Bəyəndiyin videoda 3D elementlər varsa, Claude sənə pulsuz **Blender** proqramını tövsiyə edəcək və soruşacaq. **"Bəli"** desən, onu quraşdırmağa kömək edəcək. **"Xeyr"** desən, videonu daha sadə effektlərlə hazırlayacaq.
+
 ## Nəticəni dəyişmək istəyirsən?
 
 Sadəcə Claude-a yaz, məsələn:

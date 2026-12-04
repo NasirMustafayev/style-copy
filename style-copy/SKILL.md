@@ -63,6 +63,11 @@ Save `analysis/style.md`: one row per section with framing, camera move, transit
 effects and sound, plus global traits. Mark each **exact**, **close** or **can't**. Tell the user the
 can't items, substitutes and footage gaps before the long build.
 
+**3D check (optional Blender).** If the reference has real 3D elements or other effects that need it
+(3D text or objects, particles, physics, objects tracked into the room), read
+`references/blender.md`, recommend Blender in plain words, show what the video would look like without
+it, and let the user choose. Never install or use it without a yes.
+
 ## 4. Build
 
 Time everything to the user's words, not the reference's timestamps. Keep their speech whole, keep
