@@ -1,5 +1,5 @@
 """Shared paths and helpers. Everything the skill installs lives in ~/.style-copy."""
-import os, shutil, subprocess, sys
+import json, os, shutil, subprocess, sys
 from pathlib import Path
 
 HOME = Path(os.environ.get("STYLE_COPY_HOME", Path.home() / ".style-copy"))
@@ -43,6 +43,12 @@ def node_shims(wheel):
         file.write_text(text)
         file.chmod(0o755)
     return [shims, node.parent]
+
+
+def node_deps_ok():
+    """Are all packages this version of the skill needs installed? (An older install may lack new ones.)"""
+    wanted = json.loads((SKILL / "templates" / "remotion" / "package.json").read_text())["dependencies"]
+    return all((REMOTION / "node_modules" / name / "package.json").exists() for name in wanted)
 
 
 def use_tools():

@@ -9,7 +9,7 @@
 import argparse, platform, shutil, subprocess, sys, venv
 from pathlib import Path
 sys.path.insert(0, __file__.rsplit("setup.py", 1)[0] or ".")
-from common import HOME, VENV, VENV_PY, MODELS, REMOTION, SKILL, node_ok, nvidia, run
+from common import HOME, VENV, VENV_PY, MODELS, REMOTION, SKILL, node_deps_ok, node_ok, nvidia, run
 
 RVM_URL = "https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx"
 RVM = MODELS / "rvm_mobilenetv3_fp32.onnx"
@@ -47,7 +47,7 @@ if a.check:
         print(f"{t:10} {'ok' if found else 'MISSING'}")
     print(f"python env {'ok' if VENV_PY.exists() else 'MISSING'}")
     print(f"matting    {'ok' if RVM.exists() else 'MISSING'}")
-    print(f"remotion   {'ok' if (REMOTION / 'node_modules').exists() else 'MISSING'}")
+    print(f"remotion   {'ok' if node_deps_ok() else 'MISSING'}")
     if VENV_PY.exists():
         run([VENV_PY, "-c", "import onnxruntime as o; print('onnx providers', o.get_available_providers())"])
     print("NVIDIA GPU", "yes" if gpu else "no")

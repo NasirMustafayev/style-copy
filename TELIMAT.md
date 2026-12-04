@@ -37,6 +37,22 @@ Və ya sadəcə adi sözlərlə:
 
 3. Bir az gözlə. Claude sənə hazır videonu verəcək.
 
+## Bir neçə nümunə video və öz istəkləri (istəyə görə)
+
+Bir yox, bir neçə video linki verə bilərsən (4-ə qədər). Claude videolara baxıb səndən soruşacaq: hansı video əsas olsun (montajın quruluşu və tempi ondan götürülür) və digərlərindən nə götürülsün (yazılar, keçidlər, zoom, rənglər, fon, qrafika). Öz təklifini də göstərəcək, razısansa "bəli" yaz. İstəsən, bunu elə əvvəldən yaza bilərsən:
+
+> /style-copy (link 1) (link 2) (öz videon) Əsas birinci video olsun, yazılar ikincidəki kimi olsun.
+
+Öz fikirlərini də yaza bilərsən, məsələn: "rənglər isti olsun", "emoji istifadə etmə", "sonda Instagram adımı yaz", "nümunədən sakit olsun". Claude bunlara əməl edəcək. Videonu hazırlamazdan əvvəl də səndən başqa istəyin olub-olmadığını soruşacaq.
+
+## İnsan olmayan videolar
+
+Bəzi videolarda heç kim danışmır: yalnız yazılar, animasiyalar, ekran görüntüləri. Belə video göndərsən, öz videon lazım deyil. Claude səndən videonun nə haqqında olduğunu soruşacaq (məhsul, kimin üçün, əsas fikirlər, sonda nə etsinlər). Cavabına görə ekrandakı yazıları özü yazıb sənə göstərəcək. Təsdiq etdikdən sonra videonu hazırlayacaq.
+
+## Musiqi
+
+Claude səndən soruşacaq: öz musiqin varmı? Hüquqları sənə aid olan musiqi faylı varsa, göndər. Yoxdursa, Claude videoya uyğun yeni musiqi özü yaradacaq. Başqasının mahnısını istifadə etmə: Instagram videonu silə və ya səsini bağlaya bilər.
+
 ## 3D effektlər (istəyə görə)
 
 Bəyəndiyin videoda 3D elementlər varsa, Claude sənə pulsuz **Blender** proqramını tövsiyə edəcək və soruşacaq. **"Bəli"** desən, onu quraşdırmağa kömək edəcək. **"Xeyr"** desən, videonu daha sadə effektlərlə hazırlayacaq.
@@ -57,6 +73,9 @@ Sadəcə Claude-a yaz, məsələn:
 - **Sadə fon** və yaxşı işıq seç.
 - Aydın danış.
 - Paylaşmazdan əvvəl ekrandakı yazıları **yoxla**.
+- Claude proqramında **ən güclü modeli** seç. Montajın keyfiyyəti modeldən çox asılıdır.
+- Claude ekrana yazacağı sözləri sənə göstərəndə səhvləri düzəlt.
+- Yaxşı montaj vaxt aparır: Claude videonu bir neçə dəfə yoxlayıb düzəldə bilər.
 
 ## Problem yaranarsa
 

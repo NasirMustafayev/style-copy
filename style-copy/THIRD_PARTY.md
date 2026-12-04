@@ -17,7 +17,7 @@ Licenses can change: check each project before commercial use.
 | NumPy, Pillow | analysis, audio | BSD / MIT-CMU |
 | Remotion | rendering | Remotion License: free for individuals and companies up to 3 employees, otherwise paid |
 | HyperFrames | motion graphics | Apache-2.0 |
-| Inter, Noto Color Emoji | fonts | OFL-1.1 |
+| Inter, Oswald, Noto Serif, Marck Script, Caveat | fonts | OFL-1.1 |
 
 Downloaded reference videos belong to their creators. Copy editing style only, never their footage,
 music or branding, and respect the platform's terms.

@@ -42,13 +42,22 @@ if __name__ == "__main__":
     ap.add_argument("--fps", type=float, default=30)
     a = ap.parse_args()
     need("ffmpeg")
+    Path(a.output).resolve().parent.mkdir(parents=True, exist_ok=True)
     meta = json.loads(run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
-                           "stream=color_transfer", "-of", "json", a.input], capture_output=True).stdout)
-    transfer = meta["streams"][0].get("color_transfer")
+                           "stream=color_transfer,width,height:stream_side_data=rotation", "-of", "json", a.input],
+                          capture_output=True).stdout)
+    stream = meta["streams"][0]
+    transfer = stream.get("color_transfer")
+    w, h = stream["width"], stream["height"]
+    if any(abs(int(d.get("rotation", 0))) % 180 == 90 for d in stream.get("side_data_list", [])):
+        w, h = h, w
+    k = max(1080 / w, 1920 / h)  # 4K phone clips: the edit is 1080x1920, so shrink for a much faster cutout
     if transfer == "smpte2084":
         sys.exit("PQ / HDR10 clip: not covered by this converter. Export it as SDR first.")
     with tempfile.TemporaryDirectory() as tmp:
         vf, cwd = f"fps={a.fps}", None
+        if k < 1:
+            vf += f",scale={round(w * k / 2) * 2}:{round(h * k / 2) * 2}:flags=lanczos"
         if transfer == "arib-std-b67":
             hlg_lut(Path(tmp) / "hlg.cube")
             cwd = tmp  # a bare file name avoids Windows drive-letter escaping inside filters

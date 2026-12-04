@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""Synthesize an original music bed and interface sounds, then mix them under the voice.
+"""Music, interface sounds and the voice, mixed into the final video.
   python soundtrack.py rendered.mp4 voice_source.mp4 events.json out.mp4
-events.json: {"bpm":96, "pop":[3.05], "blip":[3.5], "check":[15.3], "whoosh":[7.2],
-              "typing":[[12.0,14.2]], "chime":[25.2], "music_volume":0.32}
+  python soundtrack.py rendered.mp4 none events.json out.mp4        (no voice: faceless videos)
+events.json: {"bpm":96, "style":"warm", "pop":[3.05], "blip":[3.5], "check":[15.3], "whoosh":[7.2],
+              "typing":[[12.0,14.2]], "chime":[25.2], "hit":[0.5], "riser":[[2.0,3.0]], "music_volume":0.32}
+style: warm (soft chords), drive (chords with kick, clap and hats) or tech (dark pulse and arpeggio).
+"music_file": "work/public/song.mp3" uses the user's own track instead (only music they have the rights
+to; "music_start": seconds to skip). It is looped or cut to length and faded.
 """
 import json, sys, tempfile, wave
 from pathlib import Path
@@ -12,6 +16,7 @@ from common import need, run
 if len(sys.argv) != 5:
     sys.exit(__doc__)
 video, voice, events, out = sys.argv[1:]
+voice = None if voice.lower() == "none" else voice
 need("ffmpeg")
 ev = json.loads(Path(events).read_text(encoding="utf-8"))
 D = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video],
@@ -41,17 +46,48 @@ def tone(f, dur, decay, attack=0.005):
 
 
 beat = 60 / ev.get("bpm", 96)
+style = ev.get("style", "warm")
 chords = [[220, 261.6, 329.6], [174.6, 220, 261.6], [196, 261.6, 329.6], [196, 246.9, 293.7]]
+if style == "tech":
+    chords = [[110, 130.8, 164.8], [98, 116.5, 146.8], [87.3, 103.8, 130.8], [98, 123.5, 146.8]]
+
+
+def noise(n, color=0.5):
+    x, y, s_ = rng.standard_normal(n), np.zeros(n), 0.0
+    for i in range(n):
+        s_ += color * (x[i] - s_)
+        y[i] = s_
+    return y
+
+
+kick_t = np.arange(int(0.25 * SR)) / SR
+KICK = np.sin(2 * np.pi * (45 + 90 * np.exp(-kick_t * 30)) * kick_t) * np.exp(-kick_t * 11)
+CLAP = rng.standard_normal(int(0.18 * SR)) * env(int(0.18 * SR), 0.002, 0.045)
+HAT = np.diff(rng.standard_normal(int(0.05 * SR) + 1)) * env(int(0.05 * SR), 0.001, 0.012)
 t0, k = 0.0, 0
 while t0 < D:
     c = chords[(k // 4) % 4]
-    if k % 4 == 0:
-        for f in c:
-            add(mus, t0, tone(f / 2, beat * 4, 2.2, 0.35) * 0.16)
-    for half in (0, 1):
-        add(mus, t0 + half * beat / 2, tone(c[(k * 2 + half) % 3] * 2, 0.5, 0.11) * 0.12)
-    tt = np.arange(int(0.18 * SR)) / SR
-    add(mus, t0, np.sin(2 * np.pi * (48 + 60 * np.exp(-tt * 35)) * tt) * np.exp(-tt * 16) * 0.35)
+    if style == "tech":
+        for half in range(4):
+            add(mus, t0 + half * beat / 4, tone(c[(k * 4 + half) % 3] * 4, 0.2, 0.05) * 0.07)
+        add(mus, t0, tone(c[0] / 2, beat, 0.25, 0.01) * 0.3)
+        add(mus, t0, KICK * 0.5)
+        if k % 2:
+            add(mus, t0, CLAP * 0.16)
+        add(mus, t0 + beat / 2, HAT * 0.12)
+    else:
+        if k % 4 == 0:
+            for f in c:
+                add(mus, t0, tone(f / 2, beat * 4, 2.2, 0.35) * 0.16)
+        for half in (0, 1):
+            add(mus, t0 + half * beat / 2, tone(c[(k * 2 + half) % 3] * 2, 0.5, 0.11) * 0.12)
+        add(mus, t0, KICK[:int(0.18 * SR)] * 0.35 * np.exp(-kick_t[:int(0.18 * SR)] * 5))
+        if style == "drive":
+            add(mus, t0, tone(c[0] / 2, beat * 0.9, 0.3, 0.01) * 0.22)
+            if k % 2:
+                add(mus, t0, CLAP * 0.2)
+            for q in (0, 1):
+                add(mus, t0 + q * beat / 2, HAT * (0.1 if q else 0.06))
     t0 += beat
     k += 1
 clock = np.arange(N) / SR
@@ -73,16 +109,26 @@ for t in ev.get("check", []):
     pop(t + 0.07, 1400, 0.22)
 for t in ev.get("whoosh", []):
     n = int(0.4 * SR)
-    x, y, s = rng.standard_normal(n), np.zeros(n), 0.0
     shape = np.sin(np.pi * np.arange(n) / n) ** 2
+    x, y, s_ = rng.standard_normal(n), np.zeros(n), 0.0
     for i in range(n):
-        s += (0.02 + 0.25 * shape[i]) * (x[i] - s)
-        y[i] = s
+        s_ += (0.02 + 0.25 * shape[i]) * (x[i] - s_)
+        y[i] = s_
     add(sfx, t - 0.15, y * shape * 0.5)
 for a, b in ev.get("typing", []):
     for t in np.arange(a, b, 0.055):
         n = int(0.025 * SR)
         add(sfx, t, rng.standard_normal(n) * env(n, 0.001, 0.004) * 0.22)
+for t in ev.get("hit", []):
+    n = int(1.2 * SR)
+    tt = np.arange(n) / SR
+    add(sfx, t, (np.sin(2 * np.pi * (38 + 70 * np.exp(-tt * 20)) * tt) * np.exp(-tt * 3.5) * 0.7
+                 + noise(n, 0.3) * env(n, 0.002, 0.08) * 0.35))
+for a, b in ev.get("riser", []):
+    n = int((b - a) * SR)
+    if n > 0:
+        ramp = np.linspace(0, 1, n) ** 2
+        add(sfx, a, noise(n, 0.05) * ramp * 0.5 + np.sin(2 * np.pi * np.cumsum(300 + 900 * ramp) / SR) * ramp * 0.08)
 for t in ev.get("chime", []):
     for i, f in enumerate((784, 988, 1175, 1568)):
         add(sfx, t + i * 0.06, tone(f, 0.8, 0.22) * 0.2)
@@ -94,13 +140,26 @@ with tempfile.TemporaryDirectory() as tmp:
             w.setsampwidth(2)
             w.setframerate(SR)
             w.writeframes((np.clip(b, -1, 1) * 32767).astype(np.int16).tobytes())
+    music = f"{tmp}/music.wav"
+    if ev.get("music_file"):  # the user's own track, looped or cut to length, faded in and out
+        music = f"{tmp}/own.wav"
+        run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-ss", str(ev.get("music_start", 0)),
+             "-i", ev["music_file"], "-t", str(D), "-af",
+             f"loudnorm=I=-16:TP=-2,afade=t=in:d=0.4,afade=t=out:st={max(0, D - 1.2)}:d=1.2", "-ar", str(SR), music])
     st = "aformat=channel_layouts=stereo"
-    graph = (f"[1:a]highpass=f=80,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=150,"
-             f"loudnorm=I=-15:TP=-2:LRA=7,aresample=48000,{st},asplit[v][key];"
-             f"[2:a]{st},volume={ev.get('music_volume', 0.32)}[m0];"
-             f"[m0][key]sidechaincompress=threshold=0.04:ratio=4:release=300[m];[3:a]{st},volume=0.5[s];"
-             f"[v][m][s]amix=inputs=3:normalize=0,alimiter=limit=0.85:level=false[a]")
-    run(["ffmpeg", "-v", "error", "-y", "-i", video, "-i", voice, "-i", f"{tmp}/music.wav", "-i", f"{tmp}/sfx.wav",
+    vol = ev.get("music_volume", 0.32 if voice else 0.9)
+    if voice:
+        graph = (f"[1:a]highpass=f=80,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=150,"
+                 f"loudnorm=I=-15:TP=-2:LRA=7,aresample=48000,{st},asplit[v][key];"
+                 f"[2:a]{st},volume={vol}[m0];"
+                 f"[m0][key]sidechaincompress=threshold=0.04:ratio=4:release=300[m];[3:a]{st},volume=0.5[s];"
+                 f"[v][m][s]amix=inputs=3:normalize=0,alimiter=limit=0.85:level=false[a]")
+        inputs = ["-i", video, "-i", voice, "-i", music, "-i", f"{tmp}/sfx.wav"]
+    else:
+        graph = (f"[1:a]{st},volume={vol}[m];[2:a]{st},volume=0.6[s];"
+                 f"[m][s]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5,alimiter=limit=0.89:level=false[a]")
+        inputs = ["-i", video, "-i", music, "-i", f"{tmp}/sfx.wav"]
+    run(["ffmpeg", "-v", "error", "-y", *inputs,
          "-filter_complex", graph, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
          "-ar", "48000", "-t", str(D), "-movflags", "+faststart", out])
 print(out)

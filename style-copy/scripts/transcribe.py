@@ -26,6 +26,7 @@ from faster_whisper import WhisperModel
 
 # decode with ffmpeg: faster-whisper's own decoder breaks with some PyAV versions
 need("ffmpeg")
+Path(a.out).resolve().parent.mkdir(parents=True, exist_ok=True)
 audio = np.frombuffer(run(["ffmpeg", "-v", "error", "-i", a.input, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
                           capture_output=True).stdout, np.float32)
 
