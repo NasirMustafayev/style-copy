@@ -15,7 +15,8 @@ const card: React.CSSProperties = {background: 'white', borderRadius: 34, boxSha
 export const PromptBox: React.FC<{d: number; x?: number; y?: number; width?: number; scale?: number; cmd?: string; cmdColor?: string; text: string; typeAt?: number; cps?: number; placeholder?: string; footer?: string; chips?: {at: number; text: string; color?: string}[]; menu?: {at: number; until: number; items: string[]; pick?: number}; thumb?: string; thumbAt?: number; sendAt?: number; accent?: string; enter?: number}> = ({d, x, y, width, scale = 1, cmd, cmdColor = '#7fae1d', text, typeAt = 0.3, cps = 22, placeholder = 'Ask anything…', footer, chips = [], menu, thumb, thumbAt = 0, sendAt, accent = '#e0613a', enter = 0.4}) => {
   const {w, h} = useSize();
   const bw = width ?? Math.min(w * 0.86, 1500);
-  const fs = bw * 0.042;
+  const tall = h > w;
+  const fs = bw * (tall ? 0.062 : 0.042); // a phone screen needs larger type
   const typed = Math.max(0, Math.floor((d - typeAt) * cps));
   const all = (cmd ? cmd + ' ' : '') + text;
   const shown = all.slice(0, typed);
@@ -28,7 +29,7 @@ export const PromptBox: React.FC<{d: number; x?: number; y?: number; width?: num
   const caretOn = Math.floor(d * 2.4) % 2 === 0 || typed < all.length;
   return (
     <TextLayer>
-      <div style={{position: 'absolute', left: (x ?? w / 2) - bw / 2, top: (y ?? h / 2) - bw * 0.14, width: bw, minHeight: bw * 0.28, ...card, padding: bw * 0.035, display: 'flex', gap: bw * 0.03, opacity: p, transform: `scale(${scale * (0.92 + 0.08 * p)}) translateY(${(1 - p) * 40}px)`, filter: `blur(${(1 - p) * 10}px)`}}>
+      <div style={{position: 'absolute', left: (x ?? w / 2) - bw / 2, top: (y ?? h / 2) - bw * (tall ? 0.22 : 0.14), width: bw, minHeight: bw * (tall ? 0.44 : 0.28), ...card, padding: bw * 0.035, display: 'flex', gap: bw * 0.03, opacity: p, transform: `scale(${scale * (0.92 + 0.08 * p)}) translateY(${(1 - p) * 40}px)`, filter: `blur(${(1 - p) * 10}px)`}}>
         {thumb ? (
           <div style={{width: bw * 0.16 * tp, height: bw * 0.16, flexShrink: 0, borderRadius: 18, overflow: 'hidden', background: '#eee', transform: `scale(${tp}) rotate(${(1 - tp) * -12}deg)`}}>
             {hasThumb ? <Img src={staticFile(thumb)} style={{width: '100%', height: '100%', objectFit: 'cover'}} /> : null}
