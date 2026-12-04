@@ -104,7 +104,7 @@ if __name__ == "__main__":
         chains.append("".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[v][a]")
         run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(chains), "-map", "[v]", "-map", "[a]",
              "-c:v", "libx264", "-crf", "15", "-g", "15", "-c:a", "aac", "-b:a", "192k", str(out)])
-    (project / "work" / "clips.json").write_text(json.dumps(listing, indent=1, ensure_ascii=False))
+    (project / "work" / "clips.json").write_text(json.dumps(listing, indent=1, ensure_ascii=False), encoding="utf-8")
     for c in listing:
         print(f"{c['start']:7.2f} - {c['end']:7.2f}  {c['file']}")
     print(out, f"{W}x{H}, {len(listing)} clips, {t:.2f} s")

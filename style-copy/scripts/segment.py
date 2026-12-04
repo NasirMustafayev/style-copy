@@ -2,7 +2,8 @@
 """Cut the person out of a video (Robust Video Matting, ONNX). Replaces Apple Vision.
 Output: transparent .webm (VP9 alpha) for text-behind-person and cutout effects.
   python segment.py input_sdr.mp4 person.webm
-Runs on CUDA, DirectML, CoreML or CPU, whichever onnxruntime offers.
+Runs on CUDA, DirectML or CPU, whichever onnxruntime offers. CoreML is left out on purpose: it
+broke the masks (holes in faces, whole heads missing), while the CPU gives clean ones.
 """
 import json, subprocess, sys
 from pathlib import Path
@@ -24,7 +25,7 @@ if hasattr(ort, "preload_dlls"):
 model = MODELS / "rvm_mobilenetv3_fp32.onnx"
 if not model.exists():
     sys.exit("matting model missing: run scripts/bootstrap with --yes")
-order = ["CUDAExecutionProvider", "DmlExecutionProvider", "CoreMLExecutionProvider", "CPUExecutionProvider"]
+order = ["CUDAExecutionProvider", "DmlExecutionProvider", "CPUExecutionProvider"]
 sess = ort.InferenceSession(str(model), providers=[p for p in order if p in ort.get_available_providers()])
 
 s = json.loads(run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
@@ -64,12 +65,19 @@ def main_body(al):
     return al * keep
 
 
-rec = [np.zeros((1, 1, 1, 1), np.float32)] * 4
+# the model remembers earlier frames: forget them where clips.py joined another clip, or the new one gets holes
+joins = Path(src).resolve().parent.parent / "clips.json"
+rate = float(fps.split("/")[0]) / float((fps.split("/") + ["1"])[1])
+cuts = {round(c["start"] * rate) for c in json.loads(joins.read_text(encoding="utf-8"))} if joins.exists() else set()
+blank = [np.zeros((1, 1, 1, 1), np.float32)] * 4
+rec = blank
 ratio = np.array([min(1.0, 768 / max(w, h))], np.float32)  # 0.4 for 1080x1920: far fewer wall patches than 0.27
 count = 0
 while len(buf := reader.stdout.read(w * h * 3)) == w * h * 3:
     rgb = np.frombuffer(buf, np.uint8).reshape(h, w, 3)
     x = rgb.transpose(2, 0, 1)[None].astype(np.float32) / 255
+    if count in cuts:
+        rec = blank
     _, alpha, *rec = sess.run(None, {"src": x, "r1i": rec[0], "r2i": rec[1], "r3i": rec[2], "r4i": rec[3],
                                      "downsample_ratio": ratio})
     al = (np.clip((alpha[0, 0] - 0.25) / 0.65, 0, 1) * 255).astype(np.uint8)  # drops faint background haze
