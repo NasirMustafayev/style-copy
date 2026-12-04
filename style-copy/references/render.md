@@ -3,8 +3,9 @@
 ## Files
 `render.py <project> init` (add `--faceless` for a video without a person) creates `work/src/` with a
 starter `Reel.tsx` (replace all of it), `index.tsx` and, for a person, `head.json` (overwritten by
-`head.py`). Media goes in `work/public/`: `user.mp4`, `person.webm`, stills, and logos or screenshots the
-user owns:
+`head.py`). Media goes in `work/public/`: `user.mp4` (several clips are already joined into it by
+`clips.py`; `work/clips.json` gives each clip's start and end), `person.webm`, stills, and logos or
+screenshots the user owns:
 
     <py> <skill>/scripts/run.py ffmpeg -ss 2.0 -i work/public/user.mp4 -frames:v 1 work/public/t0.jpg
 

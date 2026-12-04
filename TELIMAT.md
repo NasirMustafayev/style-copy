@@ -37,6 +37,14 @@ Və ya sadəcə adi sözlərlə:
 
 3. Bir az gözlə. Claude sənə hazır videonu verəcək.
 
+Videonu adını yazmaq əvəzinə birbaşa söhbətə də ata bilərsən: faylı söhbət pəncərəsinə sürüşdür (və ya əlavə et düyməsi ilə seç).
+
+## Bir neçə öz videon
+
+Bir neçə video çəkmisənsə, hamısını söhbətə at və ya bir qovluğa qoyub qovluğun adını yaz. Claude onları göndərdiyin ardıcıllıqla birləşdirəcək (qovluqda: ilk çəkilən birinci). Başqa ardıcıllıq və ya videonun yalnız bir hissəsi lazımdırsa, sadəcə yaz:
+
+> /style-copy (link) (video 1) (video 2) Əvvəl ikinci video olsun, birincidən yalnız ilk 5 saniyəni götür.
+
 ## Bir neçə nümunə video və öz istəkləri (istəyə görə)
 
 Bir yox, bir neçə video linki verə bilərsən (4-ə qədər). Claude videolara baxıb səndən soruşacaq: hansı video əsas olsun (montajın quruluşu və tempi ondan götürülür) və digərlərindən nə götürülsün (yazılar, keçidlər, zoom, rənglər, fon, qrafika). Öz təklifini də göstərəcək, razısansa "bəli" yaz. İstəsən, bunu elə əvvəldən yaza bilərsən:

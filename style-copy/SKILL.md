@@ -1,11 +1,11 @@
 ---
 name: style-copy
-description: Recreate the editing style of a reference social video (Instagram Reel, TikTok, YouTube Short, or a local file) on the user's own footage, or as a new faceless motion-graphics video written from the user's topic, on Windows (including NVIDIA CUDA), macOS or Linux — downloads it, measures its cuts, camera moves, transitions, text animation, effects and beat sync frame by frame, then rebuilds that style with bundled transcription, person cutout, HDR conversion, a motion-graphics library and music tools. Accepts one or several references and the user's own wishes. Use whenever the user sends a reel/TikTok/Shorts link or reference video (or several) and asks to copy, clone, match, mix or "edit my video like this".
+description: Recreate the editing style of a reference social video (Instagram Reel, TikTok, YouTube Short, or a local file) on the user's own footage (one clip or several), or as a new faceless motion-graphics video written from the user's topic, on Windows (including NVIDIA CUDA), macOS or Linux — downloads it, measures its cuts, camera moves, transitions, text animation, effects and beat sync frame by frame, then rebuilds that style with bundled transcription, person cutout, HDR conversion, a motion-graphics library and music tools. Accepts one or several references and the user's own wishes. Use whenever the user sends a reel/TikTok/Shorts link or reference video (or several) and asks to copy, clone, match, mix or "edit my video like this".
 ---
 
 # Style copy
 
-Inputs: a reference (link or file) and, for a person on camera, the user's footage. Output goes in
+Inputs: a reference (link or file) and, for a person on camera, the user's footage (one or more clips). Output goes in
 `style-copy/<short-name>/` under the current project with `ref/`, `analysis/`, `work/public/` and `out/`.
 
 Optional extras the user can add to any request:
@@ -21,6 +21,16 @@ Optional extras the user can add to any request:
   in `analysis/notes.md` at the start. Their wishes win over the reference where the two disagree,
   except for the safety rules in this file. If a wish is unclear or impossible, ask in the step 3
   message.
+
+**The user's videos.** They may send one clip or several, in any way: attached or dragged into the
+chat, as file paths, or as a folder. An attached or dragged file arrives as a path in their message:
+use it as it is (put it in quotes; paths often have spaces). If you can see that they attached a
+video but no path reaches you, ask them in plain words to drag the files into the chat again or to
+put them in one folder and send its name. Never ask them to rename or convert anything. Several
+clips are joined into one `user.mp4` in the order they sent them (a folder: oldest recording first)
+unless they say another order; `scripts/clips.py` does it and can trim each clip. If the order or
+which parts to use is unclear, ask in the step 3 message, listing the clips with their length and
+first words.
 
 Two modes, decided after looking at the reference (step 2):
 - **Person**: someone talks or acts on camera. The user's own clip replaces them. If the footage is
@@ -75,13 +85,20 @@ Analyze every extra reference too, into its own folder:
 
     <py> <skill>/scripts/run.py python -I <skill>/scripts/analyze.py "style-copy/<name>/ref2/reference.mp4" "style-copy/<name>/analysis/ref2"
 
-    <py> <skill>/scripts/hdr.py "<user clip>" "style-copy/<name>/work/public/user.mp4"
+    <py> <skill>/scripts/clips.py "style-copy/<name>" "<clip 1>" ["<clip 2>" ...] --size <W>x<H>
     <py> <skill>/scripts/run.py python -I <skill>/scripts/analyze.py "style-copy/<name>/ref/reference.mp4" "style-copy/<name>/analysis"
     <py> <skill>/scripts/run.py python -I <skill>/scripts/analyze.py "style-copy/<name>/work/public/user.mp4" "style-copy/<name>/analysis/user"
     <py> <skill>/scripts/transcribe.py "style-copy/<name>/work/public/user.mp4" "style-copy/<name>/work/words" --lang <code>
     <py> <skill>/scripts/segment.py "style-copy/<name>/work/public/user.mp4" "style-copy/<name>/work/public/person.webm"
     <py> <skill>/scripts/render.py "style-copy/<name>" init
     <py> <skill>/scripts/head.py "style-copy/<name>"
+
+`clips.py` takes one clip, several, or a folder; `"<clip>@2.5-9"` keeps only 2.5-9 s of a clip. Pass
+the reference's shape as `--size` (`1080x1920` or `1920x1080`); clips of another shape are cropped to
+fill it, so check the framing of each on a still. It converts HDR and writes `work/clips.json` with
+where each clip starts and ends inside `user.mp4`. The rest of the steps work on `user.mp4` as one
+clip. With several clips, put a cut (a `Shots` entry with the reference's transition) at every clip
+boundary, and do not let a camera move or a text animation run across one.
 
 `<py> -I` keeps downloaded folders off Python's import path. Read **every** `overview_*.jpg` and
 `cut_*.jpg`. Cut and tempo numbers are estimates; correct them by eye.
@@ -108,7 +125,7 @@ elements come from which reference, as the user decided. Elements must not fight
 caption styles on screen at once, two color grades); pick one per element. "Hard to code" is not "can't": that is only for
 things that need footage, a licensed asset or a paid tool the user does not have.
 
-Choose which sections fit the user's clip length (keep the reference's order, hook and ending), time
+Choose which sections fit the length of the user's footage (keep the reference's order, hook and ending), time
 them to the user's words, and save `analysis/plan.json` (format at the top of `scripts/qa.py`; add
 `"faceless": true` in faceless mode; a section copied from another reference has `"src": "ref2"`).
 Read `analysis/notes.md` again and change the plan to follow every wish in it.
