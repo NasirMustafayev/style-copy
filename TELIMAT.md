@@ -71,6 +71,12 @@ Bir yox, bir neçə video linki verə bilərsən (4-ə qədər). Claude videolar
 
 Nümunə video üfüqidirsə, Claude soruşacaq: üfüqi qalsın, şaquli versiya olsun (Reels, TikTok, Shorts), yoxsa hər ikisi. Bunu əvvəldən də yaza bilərsən: "şaquli et".
 
+## Məhsul şəkilləri
+
+Videoda öz məhsulunu göstərmək istəyirsənsə, şəkilləri (məhsul fotosu, tətbiqin ekran görüntüləri, loqo) söhbətə at və ya qovluğun adını yaz. iPhone şəkilləri (HEIC) də olur. Sadə (ağ və ya bir rəngli) fonu olan məhsulun fonunu Claude silə bilər. Hansı şəklin nə vaxt görünəcəyini də yaza bilərsən.
+
+> /style-copy (link) (məhsul şəkilləri) Bu məhsul üçün üzsüz reklam hazırla.
+
 ## İnsan olmayan videolar
 
 Bəzi videolarda heç kim danışmır: yalnız yazılar, animasiyalar, ekran görüntüləri. Belə video göndərsən, öz videon lazım deyil. Claude səndən videonun nə haqqında olduğunu soruşacaq (məhsul, kimin üçün, əsas fikirlər, sonda nə etsinlər). Cavabına görə ekrandakı yazıları özü yazıb sənə göstərəcək. Təsdiq etdikdən sonra videonu hazırlayacaq.

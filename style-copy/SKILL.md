@@ -1,6 +1,6 @@
 ---
 name: style-copy
-description: Recreate the editing style of a reference social video (Instagram Reel, TikTok, YouTube Short, or a local file) on the user's own footage (one clip or several, optionally with an audio file they attach), or as a new faceless motion-graphics video written from the user's topic, on Windows (including NVIDIA CUDA), macOS or Linux — downloads it, measures its cuts, camera moves, transitions, text animation, effects and beat sync frame by frame, then rebuilds that style with bundled transcription, person cutout, HDR conversion, a motion-graphics library and music tools. Accepts one or several references and the user's own wishes. Use whenever the user sends a reel/TikTok/Shorts link or reference video (or several) and asks to copy, clone, match, mix or "edit my video like this".
+description: Recreate the editing style of a reference social video (Instagram Reel, TikTok, YouTube Short, or a local file) on the user's own footage (one clip or several, optionally with an audio file and product images they attach), or as a new faceless motion-graphics video written from the user's topic, on Windows (including NVIDIA CUDA), macOS or Linux — downloads it, measures its cuts, camera moves, transitions, text animation, effects and beat sync frame by frame, then rebuilds that style with bundled transcription, person cutout, HDR conversion, a motion-graphics library and music tools. Accepts one or several references and the user's own wishes. Use whenever the user sends a reel/TikTok/Shorts link or reference video (or several) and asks to copy, clone, match, mix or "edit my video like this".
 ---
 
 # Style copy
@@ -77,6 +77,22 @@ sound like a studio", "cut the pauses", "remove where I repeat myself"):
   break the sentence, keep it and say so. Transcribe the new `voice.wav` before timing the edit.
   For a video of them speaking, cut the footage at the same places (`clips.py` with `@start-end`)
   so picture and sound stay together.
+
+**Their product and other images** (optional, any video): photos of their product, app or website
+screenshots, a logo. Attached or dragged into the chat, as paths, or a folder. Prepare them with
+`scripts/images.py` (handles iPhone HEIC and rotation; `--cut-plain` removes a plain background
+around a product photo) and **look at every prepared image** before placing it:
+
+    <py> <skill>/scripts/images.py "style-copy/<name>" "<image>" ["<image 2>" ...] [--cut-plain]
+
+Place them with `Product` (`look`: `card` for photos, `float` for cut-outs and logos, `phone` for
+phone screenshots) and `ProductFan` for several, or in `CardRing`, `Phone` and `PhotoCards`. Each
+image gets its own moment in the section that talks about it, large enough to read, with the
+reference's transitions and camera moves; in a person video do not cover the face. Use the pictures
+as they are: do not redraw, recolor or alter the product, and invent no claims or prices about it.
+If a cut-out leaves rough edges or eats part of the product, use the card look instead. Never use
+`--cut-plain` on documents, receipts or white products on white (it removes the paper or the product),
+and note that background seen through a gap enclosed by the product stays.
 
 Two modes, decided after looking at the reference (step 2):
 - **Person**: someone talks or acts on camera. The user's own clip replaces them. If the footage is
@@ -211,6 +227,8 @@ Then send the user **one** message in their language with everything you need, a
 - **Music**: "Do you have a music track you own the rights to? Send the file. Otherwise I will make
   an original one in the reference's tempo and mood." Never use the reference's music or a song from
   the internet; a borrowed track can get the post muted or removed.
+- **Product images** (if they sent none): "Do you want your product, screenshots or logo in the
+  video? Attach the pictures." With pictures already sent, list which one you will show where.
 - With a horizontal reference: the horizontal, vertical or both question (see Format above).
 - With several references: the question about the main video and what to take from each (see the
   top of this file), with your suggested split.

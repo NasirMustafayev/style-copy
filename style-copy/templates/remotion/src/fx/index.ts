@@ -16,3 +16,4 @@ export * from './transitions';
 export * from './camera';
 export * from './anim';
 export * from './ui';
+export * from './product';

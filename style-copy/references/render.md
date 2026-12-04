@@ -68,6 +68,12 @@ Times are seconds; `d` = seconds since the element started, `t` = current time.
 | retro TV, square on the head, floating photos, star sticker | `TvScene`, `HeadFrame`, `PhotoCards`, `StarSticker` |
 | video shrinking into a card, orbit, wall of pictures, frame breakout | `InsetCard`, `Orbit`, `CardWall`, `FrameBreak` |
 
+**The user's product images** (after `images.py`; `work/images.json` lists sizes and shapes)
+| Need | Use |
+|---|---|
+| one image with entrance, slow push, float, caption | `Product d src look=card|float|phone|bare enter=pop|rise|left|right|spin|blur|flip label shine end` |
+| several images arriving as a fan | `ProductFan d items=[{src,label}] look` |
+
 **Interface and motion design (ads, product videos, faceless videos)**
 | Need | Use |
 |---|---|
