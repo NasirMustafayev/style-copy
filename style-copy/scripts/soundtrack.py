@@ -5,6 +5,10 @@
 events.json: {"bpm":96, "style":"warm", "pop":[3.05], "blip":[3.5], "check":[15.3], "whoosh":[7.2],
               "typing":[[12.0,14.2]], "chime":[25.2], "hit":[0.5], "riser":[[2.0,3.0]], "music_volume":0.32}
 style: warm (soft chords), drive (chords with kick, clap and hats) or tech (dark pulse and arpeggio).
+The voice may be any audio or video file: the footage itself, or work/public/voice.wav from voice.py.
+"voice_ready": true when voice.py --studio already treated the voice.
+"voice_start": seconds into the video where it begins. "original": a video or audio file whose sound
+stays quietly underneath a different voice (room sound), at "original_volume" (default 0.12).
 "music_file": "work/public/song.mp3" uses the user's own track instead (only music they have the rights
 to; "music_start": seconds to skip). It is looped or cut to length and faded.
 """
@@ -149,12 +153,20 @@ with tempfile.TemporaryDirectory() as tmp:
     st = "aformat=channel_layouts=stereo"
     vol = ev.get("music_volume", 0.32 if voice else 0.9)
     if voice:
-        graph = (f"[1:a]highpass=f=80,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=150,"
-                 f"loudnorm=I=-15:TP=-2:LRA=7,aresample=48000,{st},asplit[v][key];"
-                 f"[2:a]{st},volume={vol}[m0];"
-                 f"[m0][key]sidechaincompress=threshold=0.04:ratio=4:release=300[m];[3:a]{st},volume=0.5[s];"
-                 f"[v][m][s]amix=inputs=3:normalize=0,alimiter=limit=0.85:level=false[a]")
+        delay = int(max(0, ev.get("voice_start", 0)) * 1000)
         inputs = ["-i", video, "-i", voice, "-i", music, "-i", f"{tmp}/sfx.wav"]
+        under, extra, count = "", "", 3
+        if ev.get("original"):  # the footage's own sound, kept low under a different voice
+            inputs += ["-i", ev["original"]]
+            under = f"[4:a]{st},volume={ev.get('original_volume', 0.12)},apad,atrim=0:{D}[o];"
+            extra, count = "[o]", 4
+        # pad the voice to the full length: a shorter recording must not cut the music off
+        treat = "" if ev.get("voice_ready") else ("highpass=f=80,acompressor=threshold=-20dB:ratio=2.5:"
+                                                   "attack=10:release=150,")  # voice.py --studio did this already
+        graph = (f"[1:a]{treat}loudnorm=I=-15:TP=-2:LRA=7,aresample=48000,{st},adelay={delay}:all=1,apad,atrim=0:{D},asplit[v][key];"
+                 f"[2:a]{st},volume={vol}[m0];"
+                 f"[m0][key]sidechaincompress=threshold=0.04:ratio=4:release=300[m];[3:a]{st},volume=0.5[s];{under}"
+                 f"[v][m][s]{extra}amix=inputs={count}:normalize=0,alimiter=limit=0.85:level=false[a]")
     else:
         graph = (f"[1:a]{st},volume={vol}[m];[2:a]{st},volume=0.6[s];"
                  f"[m][s]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5,alimiter=limit=0.89:level=false[a]")

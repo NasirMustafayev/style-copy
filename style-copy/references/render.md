@@ -87,7 +87,7 @@ Generic looks only: never redraw another company's logo, product name or exact i
 `soundtrack.py` mixes the voice, music and interface sounds. `events.json` keys are listed at the top
 of the script: `style` (`warm`, `drive`, `tech`) and `bpm` for the original music, or `music_file` for
 a track the user owns; `pop`, `blip`, `check`, `whoosh`, `typing`, `chime`, `hit`, `riser` at the
-moments they happen on screen. Pass `none` instead of the voice file for a video without speech.
+moments they happen on screen. With an audio file from the user pass `work/public/voice.wav` (made by `voice.py`) as the voice. Pass `none` instead of the voice file for a video without speech.
 
 ## HyperFrames (installed alongside)
 For HTML-based motion graphics: `<py> <skill>/scripts/run.py npx hyperframes --help` inside

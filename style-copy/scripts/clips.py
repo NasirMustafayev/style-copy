@@ -34,14 +34,14 @@ def shape(info):
     return w, h
 
 
-def expand(args):
+def expand(args, kinds=VIDEO):
     items = []
     for a in args:
         m = re.match(r"^(.*)@([\d.]*)-([\d.]*)$", a)
         path, trim = (m.group(1), (m.group(2), m.group(3))) if m else (a, ("", ""))
         p = Path(path).expanduser()
         if p.is_dir():
-            vids = [f for f in p.iterdir() if f.suffix.lower() in VIDEO and not f.name.startswith(".")]
+            vids = [f for f in p.iterdir() if f.suffix.lower() in kinds and not f.name.startswith(".")]
             def when(f):
                 tag = probe(f).get("format", {}).get("tags", {}).get("creation_time", "")
                 return (tag or "~", f.stat().st_mtime, f.name)
@@ -51,7 +51,7 @@ def expand(args):
         else:
             sys.exit(f"not found: {path}")
     if not items:
-        sys.exit("no video files given")
+        sys.exit("no usable files given")
     return items
 
 

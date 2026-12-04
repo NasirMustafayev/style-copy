@@ -12,6 +12,7 @@ Licenses can change: check each project before commercial use.
 | Node.js (system copy, or via nodejs-wheel-binaries) | rendering | MIT |
 | faster-whisper, Whisper models | transcription | MIT |
 | ONNX Runtime | model inference | MIT |
+| Resemble Enhance and its model, PyTorch, uv (optional, only if the user chooses it) | AI voice enhancing | MIT / BSD / MIT-Apache |
 | Robust Video Matting model | person cutout | GPL-3.0 |
 | NVIDIA CUDA / cuDNN wheels | GPU libraries | NVIDIA license |
 | NumPy, Pillow | analysis, audio | BSD / MIT-CMU |

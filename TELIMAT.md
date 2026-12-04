@@ -53,6 +53,24 @@ Bir yox, bir neçə video linki verə bilərsən (4-ə qədər). Claude videolar
 
 Öz fikirlərini də yaza bilərsən, məsələn: "rənglər isti olsun", "emoji istifadə etmə", "sonda Instagram adımı yaz", "nümunədən sakit olsun". Claude bunlara əməl edəcək. Videonu hazırlamazdan əvvəl də səndən başqa istəyin olub-olmadığını soruşacaq.
 
+## Öz audio faylın
+
+İstənilən videoya hazır audio faylını (m4a, mp3, wav və s.) əlavə edə bilərsən: faylı söhbətə at. Skill özü heç nə yazmır.
+
+- **Üzsüz video:** danışıq olan audio faylını at, Claude yazıları deyilənlərə uyğun vaxtda göstərəcək.
+- **Ayrı mikrofon faylın var:** "bu, videodakı eyni danışığın mikrofon faylıdır" yaz. Claude onu videoya uyğunlaşdıracaq, dodaqlar düz gələcək.
+- **Videonun səsini dəyişmək:** "kameradakı səs əvəzinə bunu istifadə et" yaz. Dodaq hərəkətləri yeni səsə uyğun gəlməyəcək.
+- **Mahnı** əlavə etmək üçün sadəcə onu musiqi kimi istədiyini yaz.
+- **Səsi yaxşılaşdırmaq:** "səsi studiya kimi elə" yaz. Ton və səviyyə düzələcək, amma güclü əks-səda tam getməyəcək.
+- **AI ilə studiya səsi (istəyə görə):** Claude əlavə yükləmə (təxminən 1,5 GB) üçün icazə istəyəcək. Səs kompüterində emal olunur, heç yerə göndərilmir. Nəticəni əvvəlki ilə müqayisə et, bəzən sözlər bir az dəyişə bilər.
+- **Lazımsız yerləri kəsmək:** "pauzaları və iki dəfə dediyim yerləri kəs" yaz.
+
+> /style-copy (link) (audio faylın) Bu audio ilə üzsüz video hazırla.
+
+## Üfüqi, yoxsa şaquli?
+
+Nümunə video üfüqidirsə, Claude soruşacaq: üfüqi qalsın, şaquli versiya olsun (Reels, TikTok, Shorts), yoxsa hər ikisi. Bunu əvvəldən də yaza bilərsən: "şaquli et".
+
 ## İnsan olmayan videolar
 
 Bəzi videolarda heç kim danışmır: yalnız yazılar, animasiyalar, ekran görüntüləri. Belə video göndərsən, öz videon lazım deyil. Claude səndən videonun nə haqqında olduğunu soruşacaq (məhsul, kimin üçün, əsas fikirlər, sonda nə etsinlər). Cavabına görə ekrandakı yazıları özü yazıb sənə göstərəcək. Təsdiq etdikdən sonra videonu hazırlayacaq.

@@ -1,6 +1,6 @@
 ---
 name: style-copy
-description: Recreate the editing style of a reference social video (Instagram Reel, TikTok, YouTube Short, or a local file) on the user's own footage (one clip or several), or as a new faceless motion-graphics video written from the user's topic, on Windows (including NVIDIA CUDA), macOS or Linux — downloads it, measures its cuts, camera moves, transitions, text animation, effects and beat sync frame by frame, then rebuilds that style with bundled transcription, person cutout, HDR conversion, a motion-graphics library and music tools. Accepts one or several references and the user's own wishes. Use whenever the user sends a reel/TikTok/Shorts link or reference video (or several) and asks to copy, clone, match, mix or "edit my video like this".
+description: Recreate the editing style of a reference social video (Instagram Reel, TikTok, YouTube Short, or a local file) on the user's own footage (one clip or several, optionally with an audio file they attach), or as a new faceless motion-graphics video written from the user's topic, on Windows (including NVIDIA CUDA), macOS or Linux — downloads it, measures its cuts, camera moves, transitions, text animation, effects and beat sync frame by frame, then rebuilds that style with bundled transcription, person cutout, HDR conversion, a motion-graphics library and music tools. Accepts one or several references and the user's own wishes. Use whenever the user sends a reel/TikTok/Shorts link or reference video (or several) and asks to copy, clone, match, mix or "edit my video like this".
 ---
 
 # Style copy
@@ -31,6 +31,52 @@ clips are joined into one `user.mp4` in the order they sent them (a folder: olde
 unless they say another order; `scripts/clips.py` does it and can trim each clip. If the order or
 which parts to use is unclear, ask in the step 3 message, listing the clips with their length and
 first words.
+
+**Their own audio file** (optional, any video). The skill never records anything: they attach an
+audio file they already have (m4a, mp3, wav, ogg ..., or a video whose sound they want), one or
+several. `scripts/voice.py` turns
+it into `work/public/voice.wav`. Work out which of these they mean, and ask if it is unclear:
+If reading the file fails with "Operation not permitted" (macOS protects some app folders, such as
+Voice Memos), do not work around it: ask them to drag the file out of the app into the project
+folder, then use that copy.
+
+- **Narration for a faceless video**: the speech in their file is the script. Transcribe it, put on screen
+  what they say at the moment they say it, and set `DURATION` to the audio's length plus about
+  1 s. Do not ask them for topic details they already say in it.
+- **A separate microphone file** of the same speech as their video: add `--sync "<their video, or
+  work/public/user.mp4>"`, so lips still match. If it reports no match, tell them.
+- **A different audio over their video** (voice-over): it replaces the camera sound. Their lips will
+  not match, so say that once; show them speaking only where it does not look wrong (cutouts as
+  small inserts, stills, graphics, moments without talking). Time the edit to the new audio. If it is
+  longer than the footage, ask for more footage or fill the rest with graphics; never freeze a frame.
+- **A song or background track** is music, not voice: see `music_file` under sound.
+
+**Cleaning the audio.** Offer both for any audio file with speech, and do them when asked ("make it
+sound like a studio", "cut the pauses", "remove where I repeat myself"):
+- `--studio` improves tone and level. Say honestly that it cannot remove a strong echo or make a
+  phone sound like a studio microphone, and give them the before and after to compare. Then set
+  `"voice_ready": true` in `events.json`.
+- **AI studio sound (optional)**: for a real "recorded in a studio" request, or when `--studio` is
+  not enough, offer the AI enhancer. It is a separate download, so ask first, in plain words: "about
+  1.5 GB, runs on your computer, nothing is uploaded, takes a few minutes per minute of audio". Only
+  on a yes:
+
+      <py> <skill>/scripts/enhance.py --check
+      <py> <skill>/scripts/enhance.py --install --yes
+      <py> <skill>/scripts/enhance.py "<their audio or user.mp4>" "style-copy/<name>/work/enhanced.wav"
+
+  For their audio file, then give `enhanced.wav` to `voice.py` (with `--tighten` and `--cut`, without
+  `--studio`). For a video of them speaking, pass `enhanced.wav` to `soundtrack.py` as the voice (same
+  length, stays in sync). Set `"voice_ready": true`. Transcribe the result and compare it with the
+  original's words; if words changed or it sounds artificial, retry gentler (`--tau 0.2 --lambd 0`)
+  or keep the original. Always give them before and after to compare. If they say no, use `--studio`.
+- `--tighten` shortens pauses. For stumbles and sentences said twice, first run `voice.py` without
+  cutting, transcribe it, read the words, and also check long "words" and gaps by transcribing short
+  pieces (speech recognition often hides repeats). Then rerun with `--cut START-END` for each, keeping
+  the later, better take. List what you removed; if a repeat looks intentional, or cutting it would
+  break the sentence, keep it and say so. Transcribe the new `voice.wav` before timing the edit.
+  For a video of them speaking, cut the footage at the same places (`clips.py` with `@start-end`)
+  so picture and sound stay together.
 
 Two modes, decided after looking at the reference (step 2):
 - **Person**: someone talks or acts on camera. The user's own clip replaces them. If the footage is
@@ -93,6 +139,14 @@ Analyze every extra reference too, into its own folder:
     <py> <skill>/scripts/render.py "style-copy/<name>" init
     <py> <skill>/scripts/head.py "style-copy/<name>"
 
+With an audio file of theirs (join several in order; `@start-end` trims):
+
+    <py> <skill>/scripts/voice.py "style-copy/<name>" "<audio file>" ["<audio file 2>" ...] [--sync "style-copy/<name>/work/public/user.mp4"]
+    <py> <skill>/scripts/transcribe.py "style-copy/<name>/work/public/voice.wav" "style-copy/<name>/work/words" --lang <code>
+
+The second command's words, not the camera's, then drive every time in the edit. It works in faceless
+mode too.
+
 `clips.py` takes one clip, several, or a folder; `"<clip>@2.5-9"` keeps only 2.5-9 s of a clip. Pass
 the reference's shape as `--size` (`1080x1920` or `1920x1080`); clips of another shape are cropped to
 fill it, so check the framing of each on a still. It converts HDR and writes `work/clips.json` with
@@ -130,9 +184,17 @@ them to the user's words, and save `analysis/plan.json` (format at the top of `s
 `"faceless": true` in faceless mode; a section copied from another reference has `"src": "ref2"`).
 Read `analysis/notes.md` again and change the plan to follow every wish in it.
 
-**Format.** Output the reference's shape (vertical 1080x1920 or horizontal 1920x1080, `SIZE` in
-`Reel.tsx`). When the user's footage has the other shape, keep the footage's shape and adapt the
-layout, and say so.
+**Format.** Output shapes are vertical 1080x1920 or horizontal 1920x1080 (`SIZE` in `Reel.tsx`).
+- **Horizontal reference: always ask** in the step 3 message: "The reference is horizontal. Do you
+  want it horizontal like the reference, a vertical version (for Reels, TikTok, Shorts), or both?"
+  Skip the question only if they already said which. Follow their answer.
+- Vertical reference: make vertical, unless they ask otherwise.
+- When their footage has a different shape from the chosen output, say so, and say what cropping or
+  layout you will use.
+- A vertical version of a horizontal design is a new layout, not a centre crop: stack side-by-side
+  elements, make text larger, keep key content out of the top 250 and bottom 400 pixels, and check
+  that nothing runs off the sides. For **both**, copy the project folder, set the other `SIZE`, adapt
+  the layout there, run the quality gate on each, and deliver two files.
 
 Then send the user **one** message in their language with everything you need, as short questions:
 - **Person mode**: the transcript lines you will put on screen (ask them to correct wrong words;
@@ -143,9 +205,13 @@ Then send the user **one** message in their language with everything you need, a
   or brand colors to use. When they answer, write the on-screen script: one short line per reference
   section, as long as the reference's text there, in their words and facts only. Send it back for a
   yes before building. Do not invent prices, numbers, features or claims.
+- **Voice** (faceless mode, if they sent no audio): "Do you have an audio file with narration you want in it?
+  Attach it, or I can make it with text and music only." With an audio file they already
+  sent, show its transcript for correction instead of asking for a script.
 - **Music**: "Do you have a music track you own the rights to? Send the file. Otherwise I will make
   an original one in the reference's tempo and mood." Never use the reference's music or a song from
   the internet; a borrowed track can get the post muted or removed.
+- With a horizontal reference: the horizontal, vertical or both question (see Format above).
 - With several references: the question about the main video and what to take from each (see the
   top of this file), with your suggested split.
 - The user's wishes: how you will follow each one, or why one cannot be done.
@@ -186,7 +252,9 @@ the reference moves, not captions on the original footage. Required:
 - Sound: `<py> <skill>/scripts/soundtrack.py` with an `events.json` matching the overlay times: the
   user's own track (`music_file`) or original music (`style` warm, drive or tech, at the reference's
   `bpm`), plus whooshes on transitions, pops, typing, hits and risers where the picture does them.
-  In faceless mode pass `none` as the voice.
+  The voice argument is `user.mp4` (their camera sound), `work/public/voice.wav` (their audio file)
+  or `none` (faceless without narration). `voice_start` delays their audio; `original` with
+  `original_volume` keeps the camera's room sound faintly under a different voice.
 
 Do not use any creator's footage, logo, handle, watermark or music.
 
