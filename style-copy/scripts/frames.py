@@ -20,7 +20,8 @@ probe = run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries"
 vw, vh = int(probe[0]), int(probe[1])
 tw = 240 if vh > vw else 320
 th = round(tw * vh / vw / 2) * 2
-raw = run(["ffmpeg", "-v", "error", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", video, "-vf", f"fps={fps},scale={tw}:{th}",
+# round=up: slot i shows the frame at i / fps, as labelled (the default showed one up to half a step later)
+raw = run(["ffmpeg", "-v", "error", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", video, "-vf", f"fps={fps}:round=up,scale={tw}:{th}",
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
 frames = np.frombuffer(raw, np.uint8).reshape(-1, th, tw, 3)
 if not len(frames):
