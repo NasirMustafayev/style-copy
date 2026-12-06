@@ -96,5 +96,5 @@ a track the user owns; `pop`, `blip`, `check`, `whoosh`, `typing`, `chime`, `hit
 moments they happen on screen. With an audio file from the user pass `work/public/voice.wav` (made by `voice.py`) as the voice. Pass `none` instead of the voice file for a video without speech.
 
 ## HyperFrames (installed alongside)
-For HTML-based motion graphics: `<py> <skill>/scripts/run.py npx hyperframes --help` inside
+For HTML-based motion graphics: `<py> <skill>/scripts/run.py npx --no-install hyperframes@0.10.10 --help` inside
 `~/.style-copy/remotion`.

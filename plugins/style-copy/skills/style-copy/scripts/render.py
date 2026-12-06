@@ -32,7 +32,7 @@ def remotion(project, command, out, extra=(), props=None):
     out = Path(out).resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
-        args = [need("npx"), "remotion", command, entry, "Reel", out,
+        args = [need("npx"), "--no-install", "--package=@remotion/cli@4.0.370", "remotion", command, entry, "Reel", out,
                 f"--public-dir={project / 'work' / 'public'}", "--log=error", "--timeout=180000", *extra]
         if props:  # a file avoids shell quoting differences on Windows
             f = Path(tmp) / "props.json"

@@ -85,5 +85,5 @@ shutil.copytree(SKILL / "templates" / "remotion", REMOTION, dirs_exist_ok=True,
                 ignore=shutil.ignore_patterns("node_modules"))
 run([VENV_PY, RUN, "ffmpeg", "-hide_banner", "-loglevel", "error", "-version"], stdout=subprocess.DEVNULL)
 run([VENV_PY, RUN, "npm", "install"], cwd=REMOTION)
-run([VENV_PY, RUN, "npx", "remotion", "browser", "ensure"], cwd=REMOTION)  # render browser, fetched now
+run([VENV_PY, RUN, "npx", "--no-install", "--package=@remotion/cli@4.0.370", "remotion", "browser", "ensure"], cwd=REMOTION)  # render browser, fetched now
 print("\nSetup finished. Verify by running scripts/bootstrap with --check")
