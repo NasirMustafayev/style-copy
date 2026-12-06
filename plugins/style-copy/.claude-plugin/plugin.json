@@ -1,0 +1,13 @@
+{
+  "name": "style-copy",
+  "version": "0.5.1",
+  "description": "Copy the editing style of a reference social video (Instagram Reel, TikTok, YouTube Short) onto your own footage, or write a new faceless motion-graphics video from a topic.",
+  "author": {
+    "name": "Nasir Mustafayev",
+    "url": "https://github.com/NasirMustafayev"
+  },
+  "homepage": "https://github.com/NasirMustafayev/style-copy",
+  "repository": "https://github.com/NasirMustafayev/style-copy",
+  "license": "MIT",
+  "keywords": ["video", "editing", "remotion", "social-media", "reels", "tiktok"]
+}

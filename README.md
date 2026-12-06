@@ -4,17 +4,26 @@
 
 Instagram, TikTok və ya YouTube videosunun linkini və öz videonu verirsən. Style Copy həmin videonun stilini (effektlər, yazılar, animasiyalar) təhlil edib sənin videona tətbiq etməyə çalışır. Montaj proqramı və kod bilmək lazım deyil.
 
-## ⬇️ Yüklə
+## 🚀 Quraşdır — Claude Code (tövsiyə olunur)
+
+Bu üsulla yenilikləri bir əmrlə alırsan, yenidən yükləmə lazım deyil:
+
+```
+/plugin marketplace add NasirMustafayev/style-copy
+/plugin install style-copy@style-copy
+```
+
+Yeniləmək üçün: `/plugin update style-copy@style-copy`
+
+## ⬇️ Əl ilə quraşdırma (Claude Code və ya başqa agent)
 
 1. [**style-copy.skill**](style-copy.skill) faylına klik et.
 2. **Download raw file** (yükləmə) düyməsini bas.
+3. Faylı Claude Code söhbətinə sürüşdürüb at.
+4. Yaz: *"Bu skili mənim üçün quraşdır. Çatışmayan hər şeyi özün yüklə."*
+5. Claude icazə istəyəndə **"Bəli"** yaz.
 
-## 🚀 Quraşdır
-
-1. [Claude proqramını](https://claude.com/download) aç və **Claude Code** bölməsinə keç.
-2. **style-copy.skill** faylını söhbətə sürüşdürüb at.
-3. Yaz: *"Bu skili mənim üçün quraşdır. Çatışmayan hər şeyi özün yüklə."*
-4. Claude icazə istəyəndə **"Bəli"** yaz.
+Bu üsulda yeniləmə avtomatik deyil: yeni versiya çıxanda faylı təzədən yükləyib eyni addımları təkrar etməlisən.
 
 ## ✨ İstifadə et
 
@@ -71,7 +80,7 @@ Bəzi effektlər eynilə, bəziləri isə yaxın variantda alınır. Problem gö
 
 ## Lisenziya
 
-Skilin öz kodu [MIT lisenziyası](LICENSE) ilə paylaşılır. Quraşdırma zamanı yüklənən alətlərin **öz lisenziyaları** var ([siyahı](style-copy/THIRD_PARTY.md)). Məsələn, Remotion fərdi istifadəçilər və 3 nəfərə qədər şirkətlər üçün pulsuzdur, daha böyük şirkətlər üçün ödənişlidir; şəxsi kəsmə modeli (Robust Video Matting) GPL-3.0 lisenziyalıdır. İstifadədən əvvəl cari şərtləri yoxla.
+Skilin öz kodu [MIT lisenziyası](LICENSE) ilə paylaşılır. Quraşdırma zamanı yüklənən alətlərin **öz lisenziyaları** var ([siyahı](plugins/style-copy/skills/style-copy/THIRD_PARTY.md)). Məsələn, Remotion fərdi istifadəçilər və 3 nəfərə qədər şirkətlər üçün pulsuzdur, daha böyük şirkətlər üçün ödənişlidir; şəxsi kəsmə modeli (Robust Video Matting) GPL-3.0 lisenziyalıdır. İstifadədən əvvəl cari şərtləri yoxla.
 
 ---
 
@@ -79,6 +88,6 @@ Skilin öz kodu [MIT lisenziyası](LICENSE) ilə paylaşılır. Quraşdırma zam
 
 If a reference video contains 3D elements, the skill recommends the free Blender app and lets you choose whether to use it.
 
-Style Copy is a Claude Code skill that recreates the editing style of a reference social video on your own footage. Download [style-copy.skill](style-copy.skill), drag it into Claude Code and ask Claude to install it. Setup downloads what it needs after asking you once. Tested on macOS only; Windows and Linux are untested.
+Style Copy is a Claude Code skill that recreates the editing style of a reference social video on your own footage. **Claude Code users:** `/plugin marketplace add NasirMustafayev/style-copy` then `/plugin install style-copy@style-copy` — updates later with `/plugin update style-copy@style-copy`. **Any other agent:** download [style-copy.skill](style-copy.skill), drag it into the chat and ask it to install the skill. Setup downloads what it needs after asking you once. Tested on macOS only; Windows and Linux are untested.
 
 The skill uses the open [Agent Skills](https://agentskills.io/) (`SKILL.md`) format. It has only been used with Claude Code. Other agents that can run programs on your computer, view images and write code may work, but this is **untested**: give your agent `style-copy.skill` (a ZIP archive), ask it to install it into its skills folder and read `SKILL.md`, and to ask you before downloading anything. Copy editing style only, never someone else's footage, music or branding.
