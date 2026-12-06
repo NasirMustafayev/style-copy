@@ -55,9 +55,10 @@ def install(yes):
         sys.exit("run the skill setup first (scripts/bootstrap with --yes)")
     run([VENV_PY, "-m", "pip", "install", "-q", "uv", "certifi"])
     # only what uv needs to run; never hand the installer the user's whole environment
-    keep = ("PATH", "HOME", "USERPROFILE", "SYSTEMROOT", "SYSTEMDRIVE", "WINDIR", "TEMP", "TMP", "TMPDIR",
-            "LANG", "LC_ALL", "APPDATA", "LOCALAPPDATA")
-    env = {k: os.environ[k] for k in keep if k in os.environ}
+    tmp = tempfile.gettempdir()
+    env = {"PATH": os.environ.get("PATH", ""), "HOME": str(Path.home()), "USERPROFILE": str(Path.home()),
+           "SYSTEMROOT": os.environ.get("SYSTEMROOT", ""), "TEMP": tmp, "TMP": tmp, "TMPDIR": tmp}
+    env = {k: v for k, v in env.items() if v}
     env.update(UV_PYTHON_INSTALL_DIR=str(HOME / "python"), UV_PYTHON_INSTALL_BIN="0",
                UV_PYTHON_INSTALL_REGISTRY="0", UV_NO_CONFIG="1", UV_PYTHON_PREFERENCE="managed")
     uv = [VENV_PY, "-m", "uv"]

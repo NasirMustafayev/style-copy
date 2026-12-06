@@ -11,9 +11,10 @@ def candidates():
     patterns = ["/Applications/Blender*.app/Contents/MacOS/Blender",
                 os.path.expanduser("~/Applications/Blender*.app/Contents/MacOS/Blender"),
                 "/snap/bin/blender"]
-    for var in ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA"):
-        if os.environ.get(var):
-            patterns.append(os.path.join(os.environ[var], "Blender Foundation", "Blender*", "blender.exe"))
+    windows_roots = [os.environ.get("ProgramFiles"), os.environ.get("ProgramFiles(x86)"), os.environ.get("LOCALAPPDATA")]
+    for root in windows_roots:
+        if root:
+            patterns.append(os.path.join(root, "Blender Foundation", "Blender*", "blender.exe"))
     for pattern in patterns:
         yield from sorted(glob.glob(pattern), reverse=True)  # newest folder name first
 
