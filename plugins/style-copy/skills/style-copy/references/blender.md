@@ -37,9 +37,9 @@ Check one still, then drop `--still` to render the sequence. Frames are transpar
 Put them over the footage with ffmpeg (here from second 2):
 
     ffmpeg -i work/video.mp4 -framerate 30 -itsoffset 2 -i work/3d/f_%04d.png \
-        -filter_complex "[0][1]overlay=eof_action=pass" -c:v libx264 -crf 18 -c:a copy work/video_3d.mp4
+        -filter_complex "[0][1]overlay=eof_action=2" -c:v libx264 -crf 18 -c:a copy work/video_3d.mp4
 
 For 3D behind the person, overlay the frames first and the person cutout (`person.webm`, read with
 `-c:v libvpx-vp9`) on top, or layer them in Remotion. Keep faces uncovered. Check Azerbaijani and
-other special letters on a still; pass `--font` if the default font lacks one. For heavier scenes use
+other special letters on a still; add `--font` if the default font lacks one. For heavier scenes use
 Cycles with the GPU (OptiX or CUDA on NVIDIA, Metal on Mac); EEVEE is much faster for titles.
