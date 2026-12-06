@@ -1,12 +1,111 @@
 # Style Copy 🎬
 
+**English** · [Azərbaycanca](#azərbaycanca)
+
+**Copy the editing style of a video you like onto your own video.**
+
+Give it the link to an Instagram, TikTok or YouTube video and your own clip. Style Copy studies that video's style (effects, text, animations, camera moves, transitions, motion graphics, 3D elements) and rebuilds it on your footage. It can also make a faceless motion-graphics video from a topic you describe. No editing software or coding knowledge needed.
+
+## 🚀 Install (3 ways)
+
+### 1️⃣ Give your AI the GitHub link (easiest)
+
+Nothing to download. Paste this into Claude Code (or another AI agent):
+
+> Install the skill from this GitHub repo for me: https://github.com/NasirMustafayev/style-copy — the skill is in the `plugins/style-copy/skills/style-copy` folder; copy it into your skills folder (`~/.claude/skills/style-copy` for Claude Code), read SKILL.md and install anything missing. Ask me before downloading anything.
+
+Say **"Yes"** when it asks for permission.
+
+### 2️⃣ Download the ZIP
+
+1. Download [**style-copy.zip**](https://github.com/NasirMustafayev/style-copy/releases/latest/download/style-copy.zip) (always the latest version; also on the [Releases](https://github.com/NasirMustafayev/style-copy/releases/latest) page).
+2. Drag the file into the Claude Code (or other AI agent) chat.
+3. Write: *"Install this skill for me. Download anything missing yourself."*
+4. Say **"Yes"** when it asks for permission.
+
+**Updating (1 and 2):** tell your AI: *"Update the style-copy skill to the latest version on GitHub."*
+
+### 3️⃣ Claude Code plugin commands
+
+This repo is its own Claude Code plugin source. It is not in the official Claude directory yet, but these commands install it straight from GitHub:
+
+```
+/plugin marketplace add NasirMustafayev/style-copy
+/plugin install style-copy@style-copy
+```
+
+To update: `/plugin update style-copy@style-copy`
+
+## ✨ Use it
+
+> /style-copy (link to the video you like) (your video)
+
+Or in plain words: *"Edit my video like this reel."* You can add several references, several clips, an audio file, product photos and your own wishes ("warmer colours", "no emoji").
+
+Step-by-step guide (Azerbaijani): [**TELIMAT.md**](TELIMAT.md)
+
+## 🧊 3D effects (optional)
+
+If the video you like has 3D elements, Style Copy recommends the free **Blender** app for a better result. **It's your choice:** say yes and it helps you install it; say no and it continues with a simpler version. Blender is a large download and 3D rendering takes longer.
+
+## 🤖 Other AI agents (untested)
+
+Style Copy uses the open [Agent Skills](https://agentskills.io/) (`SKILL.md`) format. It has only been used with **Claude Code**. It may work in other agents such as Codex, Cursor, Gemini CLI or GitHub Copilot, but **this is untested**.
+
+The agent must be able to:
+
+- run programs on your computer
+- look at images (frames taken from the video)
+- write and fix code
+- download the tools it needs from the internet
+
+A plain web or phone chat will most likely not be enough.
+
+**To install:** use way 1 (GitHub link) or way 2 (ZIP file) above.
+
+If the `/style-copy` command doesn't work, say it in plain words: *"Use the style-copy skill to apply the style of the video at this link to my video."*
+
+Result quality can vary with the AI model you use.
+
+## What you need
+
+- A Mac or Windows computer
+- A paid Claude plan (with Claude Code), or another agent that meets the requirements above
+- Internet and about 5 GB of free disk space
+
+## Current status
+
+| System | Status |
+|---|---|
+| Mac | Tool setup and a test video checked |
+| Windows | **Not tested yet** |
+| Linux | **Not tested yet** |
+
+Some effects come out exact, others as a close version. If you find a problem, report it in [Issues](../../issues).
+
+## Rules
+
+- Copy the **style** only. Don't use someone else's footage, logo or music.
+- Follow the rules of the platform you download a video from.
+- Don't post your private videos or personal data in Issues.
+
+## License
+
+The skill's own code is shared under the [MIT license](LICENSE). Tools installed during setup have **their own licenses** ([list](plugins/style-copy/skills/style-copy/THIRD_PARTY.md)). For example, Remotion is free for individuals and companies of up to 3 people and paid for larger companies; the person cutout model (Robust Video Matting) is GPL-3.0. Check the current terms before use.
+
+---
+
+## Azərbaycanca
+
+[English](#style-copy-) · **Azərbaycanca**
+
 **Bəyəndiyin videonun montaj stilini öz videona köçür.**
 
 Instagram, TikTok və ya YouTube videosunun linkini və öz videonu verirsən. Style Copy həmin videonun stilini (effektlər, yazılar, animasiyalar) təhlil edib sənin videona tətbiq etməyə çalışır. Montaj proqramı və kod bilmək lazım deyil.
 
-## 🚀 Quraşdır (3 üsul)
+### 🚀 Quraşdır (3 üsul)
 
-### 1️⃣ GitHub linkini AI-a ver (ən asan)
+#### 1️⃣ GitHub linkini AI-a ver (ən asan)
 
 Heç nə yükləmədən, Claude Code-a (və ya başqa AI agentinə) sadəcə bunu yaz:
 
@@ -14,7 +113,7 @@ Heç nə yükləmədən, Claude Code-a (və ya başqa AI agentinə) sadəcə bun
 
 İcazə istəyəndə **"Bəli"** yaz.
 
-### 2️⃣ ZIP faylını yüklə
+#### 2️⃣ ZIP faylını yüklə
 
 1. Yüklə: [**style-copy.zip**](https://github.com/NasirMustafayev/style-copy/releases/latest/download/style-copy.zip) (həmişə ən son versiya, [Releases](https://github.com/NasirMustafayev/style-copy/releases/latest) səhifəsində də var).
 2. Faylı Claude Code (və ya başqa AI agent) söhbətinə sürüşdürüb at.
@@ -23,7 +122,7 @@ Heç nə yükləmədən, Claude Code-a (və ya başqa AI agentinə) sadəcə bun
 
 **Yeniləmək (1 və 2):** AI-a yaz: *"style-copy skilini GitHub-dakı son versiyaya yenilə."*
 
-### 3️⃣ Claude Code plugin əmrləri
+#### 3️⃣ Claude Code plugin əmrləri
 
 Bu repo özü Claude Code üçün plugin mənbəyidir (rəsmi Claude kataloqunda hələ yoxdur, amma bu əmrlər birbaşa GitHub-dan işləyir):
 
@@ -34,17 +133,17 @@ Bu repo özü Claude Code üçün plugin mənbəyidir (rəsmi Claude kataloqunda
 
 Yeniləmək üçün: `/plugin update style-copy@style-copy`
 
-## ✨ İstifadə et
+### ✨ İstifadə et
 
 > /style-copy (bəyəndiyin videonun linki) (öz videonun adı)
 
 Ətraflı izah: [**Quraşdırma təlimatı**](TELIMAT.md)
 
-## 🧊 3D effektlər (istəyə görə)
+### 🧊 3D effektlər (istəyə görə)
 
 Bəyəndiyin videoda 3D elementlər varsa, Style Copy daha yaxşı nəticə üçün pulsuz **Blender** proqramını tövsiyə edir. **Seçim sənindir:** razılaşsan, quraşdırmağa kömək edir; imtina etsən, daha sadə variantla davam edir. Blender böyük yükləmədir və 3D render daha çox vaxt aparır.
 
-## 🤖 Başqa AI agentləri (yoxlanılmayıb)
+### 🤖 Başqa AI agentləri (yoxlanılmayıb)
 
 Style Copy açıq [Agent Skills](https://agentskills.io/) (`SKILL.md`) formatındadır. Skil yalnız **Claude Code** ilə istifadə olunub. Codex, Cursor, Gemini CLI və ya GitHub Copilot kimi başqa agentlərdə də işləyə bilər, amma **bu hələ yoxlanılmayıb**.
 
@@ -57,19 +156,19 @@ Agent bunları bacarmalıdır:
 
 Adi veb və ya telefon söhbəti çox güman ki, kifayət etməyəcək.
 
-**Quraşdırmaq üçün:** yuxarıdakı iki üsuldan birini istifadə et (ZIP faylı və ya GitHub linki).
+**Quraşdırmaq üçün:** yuxarıdakı 1-ci (GitHub linki) və ya 2-ci (ZIP faylı) üsuldan istifadə et.
 
 `/style-copy` əmri işləməsə, adi sözlərlə yaz: *"style-copy skilindən istifadə edib bu linkdəki videonun stilini mənim videoma tətbiq et."*
 
 Nəticənin keyfiyyəti istifadə etdiyin süni intellekt modelindən asılı olaraq fərqlənə bilər.
 
-## Sənə lazımdır
+### Sənə lazımdır
 
 - Mac və ya Windows kompüter
 - Claude-un ödənişli planı (Claude Code ilə) və ya yuxarıdakı tələblərə cavab verən başqa agent
 - İnternet və təxminən 5 GB boş yer
 
-## Hazırkı vəziyyət
+### Hazırkı vəziyyət
 
 | Sistem | Vəziyyət |
 |---|---|
@@ -79,30 +178,12 @@ Nəticənin keyfiyyəti istifadə etdiyin süni intellekt modelindən asılı ol
 
 Bəzi effektlər eynilə, bəziləri isə yaxın variantda alınır. Problem görsən, [Issues](../../issues) bölməsində yaz.
 
-## Qaydalar
+### Qaydalar
 
 - Yalnız **stili** köçür. Başqasının videosunu, loqosunu və ya musiqisini istifadə etmə.
 - Video yükləyəndə həmin platformanın qaydalarına riayət et.
 - Şəxsi video və məlumatlarını Issues bölməsinə yerləşdirmə.
 
-## Lisenziya
+### Lisenziya
 
 Skilin öz kodu [MIT lisenziyası](LICENSE) ilə paylaşılır. Quraşdırma zamanı yüklənən alətlərin **öz lisenziyaları** var ([siyahı](plugins/style-copy/skills/style-copy/THIRD_PARTY.md)). Məsələn, Remotion fərdi istifadəçilər və 3 nəfərə qədər şirkətlər üçün pulsuzdur, daha böyük şirkətlər üçün ödənişlidir; şəxsi kəsmə modeli (Robust Video Matting) GPL-3.0 lisenziyalıdır. İstifadədən əvvəl cari şərtləri yoxla.
-
----
-
-## English
-
-If a reference video contains 3D elements, the skill recommends the free Blender app and lets you choose whether to use it.
-
-Style Copy is an AI agent skill that recreates the editing style of a reference social video on your own footage. Setup downloads what it needs after asking you once. Tested on macOS with Claude Code; Windows and Linux are untested.
-
-**Install, three ways:**
-
-1. **Give your AI the repo link** (easiest): *"Install the skill from https://github.com/NasirMustafayev/style-copy — it is in `plugins/style-copy/skills/style-copy`; copy it into your skills folder (`~/.claude/skills/style-copy` for Claude Code), read SKILL.md and ask me before downloading anything."*
-2. **Download the ZIP:** [style-copy.zip](https://github.com/NasirMustafayev/style-copy/releases/latest/download/style-copy.zip) (always the latest release). Drag it into your agent's chat and say: *"Install this skill for me and download anything missing."*
-3. **Claude Code plugin commands:** this repo is its own plugin marketplace (not yet in the official Claude directory, but it installs straight from GitHub): `/plugin marketplace add NasirMustafayev/style-copy`, then `/plugin install style-copy@style-copy`; update with `/plugin update style-copy@style-copy`.
-
-To update after 1 or 2, ask your AI to "update the style-copy skill to the latest version on GitHub".
-
-The skill uses the open [Agent Skills](https://agentskills.io/) (`SKILL.md`) format. It has only been used with Claude Code. Other agents that can run programs on your computer, view images and write code may work, but this is **untested**: install it either way above. Copy editing style only, never someone else's footage, music or branding.
