@@ -2,7 +2,7 @@
 
 # Style Copy 🎬
 
-**English** · [Azərbaycanca](#azərbaycanca)
+**English** · [Azərbaycanca](#azərbaycanca) · 🌐 **[Website: examples & install](https://nasirmustafayev.github.io/style-copy/)**
 
 **The style you saw on social media, on your own video. In one ready package.**
 
@@ -109,7 +109,7 @@ The skill's own code is shared under the [MIT license](LICENSE). Tools installed
 
 <p align="center"><img src="assets/style-copy-icon.svg" alt="Style Copy loqosu" width="96"></p>
 
-[English](#style-copy-) · **Azərbaycanca**
+[English](#style-copy-) · **Azərbaycanca** · 🌐 **[Sayt: nümunələr və quraşdırma](https://nasirmustafayev.github.io/style-copy/)**
 
 **Sosial mediada gördüyün stil, öz videonda. Hazır bir paketdə.**
 
