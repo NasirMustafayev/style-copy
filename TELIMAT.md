@@ -9,12 +9,12 @@ Texniki bilik lazım deyil. Heç bir kod yazmırsan, hər şeyi süni intellektd
 - Kompüter (Mac və ya Windows)
 - **Claude** proqramı, içində **Claude Code** bölməsi ilə (ödənişli plan tələb olunur). Rəsmi saytdan yüklə: https://claude.com/download
 - İnternet və təxminən **5 GB boş yer**
-- **style-copy.skill** faylı
+- **style-copy.zip** faylı: [buradan yüklə](https://github.com/NasirMustafayev/style-copy/releases/latest/download/style-copy.zip) (və ya GitHub linki, aşağıya bax)
 
 ## Quraşdırma (cəmi bir dəfə)
 
 1. Claude proqramını aç və **Claude Code** bölməsinə keç.
-2. **style-copy.skill** faylını söhbət pəncərəsinə sürüşdürüb at.
+2. **style-copy.zip** faylını söhbət pəncərəsinə sürüşdürüb at. (Və ya yükləmədən, sadəcə yaz: *"Bu GitHub repodakı skili mənim üçün quraşdır: https://github.com/NasirMustafayev/style-copy"*)
 3. Bunu yaz:
 
 > Bu skili mənim üçün quraşdır. Çatışmayan hər şeyi özün yüklə.
