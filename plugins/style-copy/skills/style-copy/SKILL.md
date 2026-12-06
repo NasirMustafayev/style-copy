@@ -273,6 +273,9 @@ the reference moves, not captions on the original footage. Required:
   The voice argument is `user.mp4` (their camera sound), `work/public/voice.wav` (their audio file)
   or `none` (faceless without narration). `voice_start` delays their audio; `original` with
   `original_volume` keeps the camera's room sound faintly under a different voice.
+- **Real transition sounds for Instagram/Facebook** (optional): when the video is for Instagram or
+  Facebook, offer real whooshes from Meta's free Sound Collection (allowed on Meta platforms only).
+  Read `references/meta-sounds.md` for how to get them and place them with `sfx_files`.
 
 Do not use any creator's footage, logo, handle, watermark or music.
 

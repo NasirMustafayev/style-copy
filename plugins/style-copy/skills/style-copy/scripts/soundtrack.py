@@ -11,6 +11,8 @@ The voice may be any audio or video file: the footage itself, or work/public/voi
 stays quietly underneath a different voice (room sound), at "original_volume" (default 0.12).
 "music_file": "work/public/song.mp3" uses the user's own track instead (only music they have the rights
 to; "music_start": seconds to skip). It is looped or cut to length and faded.
+"sfx_files": [[3.0, "work/sfx/Whoosh.wav", -6], ...] lays real sound files (e.g. Meta Sound Collection
+whooshes, see references/meta-sounds.md) on the cuts, their loudest moment on the given time; gain in dB.
 """
 import json, sys, tempfile, wave
 from pathlib import Path
@@ -136,6 +138,19 @@ for a, b in ev.get("riser", []):
 for t in ev.get("chime", []):
     for i, f in enumerate((784, 988, 1175, 1568)):
         add(sfx, t + i * 0.06, tone(f, 0.8, 0.22) * 0.2)
+# real sound files (e.g. Meta Sound Collection whooshes in work/sfx): [time, file, gain dB]; the loudest
+# moment of the sound lands on `time`, so a whoosh peaks exactly on the cut
+_cache = {}
+for item in ev.get("sfx_files", []):
+    at, path, db = item[0], item[1], item[2] if len(item) > 2 else -6
+    if path not in _cache:
+        raw = run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                  capture_output=True, text=False).stdout
+        x = np.frombuffer(raw, dtype=np.float32).astype(float)
+        env_ = np.convolve(np.abs(x), np.ones(480) / 480, mode="same")
+        _cache[path] = (x, int(np.argmax(env_)) / SR)
+    x, peak = _cache[path]
+    add(sfx, at - peak, x * 10 ** (db / 20))
 
 with tempfile.TemporaryDirectory() as tmp:
     for name, b in (("music", mus), ("sfx", sfx)):
