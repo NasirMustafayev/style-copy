@@ -4,25 +4,28 @@
 
 Instagram, TikTok və ya YouTube videosunun linkini və öz videonu verirsən. Style Copy həmin videonun stilini (effektlər, yazılar, animasiyalar) təhlil edib sənin videona tətbiq etməyə çalışır. Montaj proqramı və kod bilmək lazım deyil.
 
-## 🚀 Quraşdır (2 üsul)
+## 🚀 Quraşdır (3 üsul)
 
-### 1️⃣ ZIP faylını yüklə
+### 1️⃣ GitHub linkini AI-a ver (ən asan)
+
+Heç nə yükləmədən, Claude Code-a (və ya başqa AI agentinə) sadəcə bunu yaz:
+
+> Bu GitHub repodakı skili mənim üçün quraşdır: https://github.com/NasirMustafayev/style-copy — skil `plugins/style-copy/skills/style-copy` qovluğundadır, onu öz skillər qovluğuna köçür (Claude Code üçün `~/.claude/skills/style-copy`), SKILL.md faylını oxu və çatışmayan hər şeyi yüklə. Nəsə yükləməzdən əvvəl məndən icazə istə.
+
+İcazə istəyəndə **"Bəli"** yaz.
+
+### 2️⃣ ZIP faylını yüklə
 
 1. Yüklə: [**style-copy.zip**](https://github.com/NasirMustafayev/style-copy/releases/latest/download/style-copy.zip) (həmişə ən son versiya, [Releases](https://github.com/NasirMustafayev/style-copy/releases/latest) səhifəsində də var).
 2. Faylı Claude Code (və ya başqa AI agent) söhbətinə sürüşdürüb at.
 3. Yaz: *"Bu skili mənim üçün quraşdır. Çatışmayan hər şeyi özün yüklə."*
 4. İcazə istəyəndə **"Bəli"** yaz.
 
-### 2️⃣ GitHub linkini AI-a ver
+**Yeniləmək (1 və 2):** AI-a yaz: *"style-copy skilini GitHub-dakı son versiyaya yenilə."*
 
-Heç nə yükləmədən, AI agentinə sadəcə bunu yaz:
+### 3️⃣ Claude Code plugin əmrləri
 
-> Bu GitHub repodakı skili mənim üçün quraşdır: https://github.com/NasirMustafayev/style-copy — skil `plugins/style-copy/skills/style-copy` qovluğundadır, onu öz skillər qovluğuna köçür (Claude Code üçün `~/.claude/skills/style-copy`), SKILL.md faylını oxu və çatışmayan hər şeyi yüklə. Nəsə yükləməzdən əvvəl məndən icazə istə.
-
-**Yeniləmək:** yeni versiya çıxanda eyni addımı təkrarla və ya AI-a yaz: *"style-copy skilini GitHub-dakı son versiyaya yenilə."*
-
-<details>
-<summary>Claude Code əmrləri ilə (avtomatik yeniləmə üçün)</summary>
+Bu repo özü Claude Code üçün plugin mənbəyidir (rəsmi Claude kataloqunda hələ yoxdur, amma bu əmrlər birbaşa GitHub-dan işləyir):
 
 ```
 /plugin marketplace add NasirMustafayev/style-copy
@@ -30,7 +33,6 @@ Heç nə yükləmədən, AI agentinə sadəcə bunu yaz:
 ```
 
 Yeniləmək üçün: `/plugin update style-copy@style-copy`
-</details>
 
 ## ✨ İstifadə et
 
@@ -95,11 +97,12 @@ If a reference video contains 3D elements, the skill recommends the free Blender
 
 Style Copy is an AI agent skill that recreates the editing style of a reference social video on your own footage. Setup downloads what it needs after asking you once. Tested on macOS with Claude Code; Windows and Linux are untested.
 
-**Install, two ways:**
+**Install, three ways:**
 
-1. **Download the ZIP:** [style-copy.zip](https://github.com/NasirMustafayev/style-copy/releases/latest/download/style-copy.zip) (always the latest release). Drag it into your agent's chat and say: *"Install this skill for me and download anything missing."*
-2. **Give your AI the repo link:** *"Install the skill from https://github.com/NasirMustafayev/style-copy — it is in `plugins/style-copy/skills/style-copy`; copy it into your skills folder (`~/.claude/skills/style-copy` for Claude Code), read SKILL.md and ask me before downloading anything."*
+1. **Give your AI the repo link** (easiest): *"Install the skill from https://github.com/NasirMustafayev/style-copy — it is in `plugins/style-copy/skills/style-copy`; copy it into your skills folder (`~/.claude/skills/style-copy` for Claude Code), read SKILL.md and ask me before downloading anything."*
+2. **Download the ZIP:** [style-copy.zip](https://github.com/NasirMustafayev/style-copy/releases/latest/download/style-copy.zip) (always the latest release). Drag it into your agent's chat and say: *"Install this skill for me and download anything missing."*
+3. **Claude Code plugin commands:** this repo is its own plugin marketplace (not yet in the official Claude directory, but it installs straight from GitHub): `/plugin marketplace add NasirMustafayev/style-copy`, then `/plugin install style-copy@style-copy`; update with `/plugin update style-copy@style-copy`.
 
-To update, repeat either step. Claude Code users can also install it as a plugin for one-command updates: `/plugin marketplace add NasirMustafayev/style-copy`, then `/plugin install style-copy@style-copy` (update with `/plugin update style-copy@style-copy`).
+To update after 1 or 2, ask your AI to "update the style-copy skill to the latest version on GitHub".
 
 The skill uses the open [Agent Skills](https://agentskills.io/) (`SKILL.md`) format. It has only been used with Claude Code. Other agents that can run programs on your computer, view images and write code may work, but this is **untested**: install it either way above. Copy editing style only, never someone else's footage, music or branding.
