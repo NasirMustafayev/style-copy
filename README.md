@@ -2,9 +2,15 @@
 
 **English** · [Azərbaycanca](#azərbaycanca)
 
-**Copy the editing style of a video you like onto your own video.**
+**The style you saw on social media, on your own video. In one ready package.**
 
-Give it the link to an Instagram, TikTok or YouTube video and your own clip. Style Copy studies that video's style (effects, text, animations, camera moves, transitions, motion graphics, 3D elements) and rebuilds it on your footage. It can also make a faceless motion-graphics video from a topic you describe. No editing software or coding knowledge needed.
+You *could* hand any social video to an AI chat and ask for the same edit, but getting there takes hours of prompting, setting up several AI and video tools, and fine-tuning the result again and again. Style Copy is that whole job already done and packaged:
+
+- ✅ **No editing software:** you never open a video editor.
+- ✅ **No hours of prompting:** one short message with the link and your video.
+- ✅ **No tools to set up yourself:** transcription, background cutout, motion graphics, 3D, music and rendering come in the package and install themselves after asking you once.
+
+Give it the link to an Instagram, TikTok or YouTube video and your own clip. Style Copy measures that video frame by frame (cuts, camera moves, transitions, text animation, motion graphics, 3D elements, background, sound), shows you a plan, and after you approve rebuilds that style on your footage. It can also make a faceless motion-graphics video from a topic you describe.
 
 ## 🚀 Install (3 ways)
 
@@ -99,9 +105,15 @@ The skill's own code is shared under the [MIT license](LICENSE). Tools installed
 
 [English](#style-copy-) · **Azərbaycanca**
 
-**Bəyəndiyin videonun montaj stilini öz videona köçür.**
+**Sosial mediada gördüyün stil, öz videonda. Hazır bir paketdə.**
 
-Instagram, TikTok və ya YouTube videosunun linkini və öz videonu verirsən. Style Copy həmin videonun stilini (effektlər, yazılar, animasiyalar) təhlil edib sənin videona tətbiq etməyə çalışır. Montaj proqramı və kod bilmək lazım deyil.
+İstənilən videonu adi AI söhbətinə verib eyni montajı istəyə bilərsən, amma ora çatmaq üçün saatlarla prompt yazmalı, bir neçə AI və video alətini qurmalı, nəticəni təkrar-təkrar düzəltməli olursan. Style Copy bu işin hamısının hazır paketidir:
+
+- ✅ **Montaj proqramı lazım deyil:** heç bir video redaktoru açmırsan.
+- ✅ **Saatlarla prompt yazmaq lazım deyil:** link və videonla bir qısa mesaj kifayətdir.
+- ✅ **Alətləri ayrıca qurmaq lazım deyil:** transkripsiya, fondan kəsmə, motion qrafika, 3D, musiqi və render alətləri paketin içindədir, bir dəfə icazə alıb özü quraşdırır.
+
+Instagram, TikTok və ya YouTube videosunun linkini və öz videonu verirsən. Style Copy həmin videonu kadr-kadr ölçür (kəsmələr, kamera hərəkətləri, keçidlər, yazı animasiyası, motion qrafika, 3D elementlər, fon, səs), sənə plan göstərir və təsdiqindən sonra o stili sənin görüntündə yenidən qurur. Mövzunu yazsan, üzsüz motion qrafika videosu da hazırlaya bilər.
 
 ### 🚀 Quraşdır (3 üsul)
 
