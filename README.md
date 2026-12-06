@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/readme-header.png" alt="Style Copy: the style you saw on social media, on your own video. One ready package." width="100%"></p>
+
 # Style Copy 🎬
 
 **English** · [Azərbaycanca](#azərbaycanca)
@@ -41,6 +43,8 @@ This repo is its own Claude Code plugin source. It is not in the official Claude
 ```
 
 To update: `/plugin update style-copy@style-copy`
+
+<p align="center"><img src="assets/readme-how-it-works.png" alt="1. A link you like, 2. Your video or topic, 3. Plan, then the edit" width="100%"></p>
 
 ## ✨ Use it
 
@@ -102,6 +106,8 @@ The skill's own code is shared under the [MIT license](LICENSE). Tools installed
 ---
 
 ## Azərbaycanca
+
+<p align="center"><img src="assets/style-copy-icon.svg" alt="Style Copy loqosu" width="96"></p>
 
 [English](#style-copy-) · **Azərbaycanca**
 
