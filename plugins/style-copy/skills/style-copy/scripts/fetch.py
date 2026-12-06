@@ -10,7 +10,6 @@ HOSTS = ("instagram.com", "tiktok.com", "youtube.com", "youtu.be", "facebook.com
 ap = argparse.ArgumentParser()
 ap.add_argument("url")
 ap.add_argument("outdir")
-ap.add_argument("--cookies-from-browser", help="only with the user's explicit approval")
 a = ap.parse_args()
 
 u = urlparse(a.url)
@@ -25,10 +24,8 @@ out.mkdir(parents=True, exist_ok=True)
 cmd = [sys.executable, "-m", "yt_dlp", "--ignore-config", "--js-runtimes", "node", "--no-playlist", "--max-filesize", "500M",
        "-S", "vcodec:h264,res,acodec:m4a", "--merge-output-format", "mp4", "--remux-video", "mp4",
        "--write-info-json", "-o", str(out / "reference.%(ext)s")]
-if a.cookies_from_browser:
-    cmd += ["--cookies-from-browser", a.cookies_from_browser]
 r = subprocess.run(cmd + ["--", a.url])
 video = out / "reference.mp4"
 if r.returncode or not video.exists():
-    sys.exit("download failed (private post, login wall or outdated yt-dlp: `rerun scripts/bootstrap with --upgrade`)")
+    sys.exit("download failed (private post, login wall or outdated yt-dlp: rerun scripts/bootstrap with --upgrade; for a private post the user saves the MP4 and gives the file)")
 print(video)

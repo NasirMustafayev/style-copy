@@ -23,7 +23,7 @@ The user decides. A "no" is final for this video: build the substitute, mark tho
 - Windows: `winget install -e --id BlenderFoundation.Blender`
 - Linux with snap: `snap install blender --classic`
 - Otherwise: the user installs it from https://www.blender.org/download/ by clicking through.
-Passwords, administrator prompts and license screens are the user's to handle. Verify with
+Administrator prompts and license screens are the user's to handle. Verify with
 `scripts/blender.py`. If installation fails, continue without Blender.
 
 ## Render and combine

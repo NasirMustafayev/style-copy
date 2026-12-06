@@ -38,7 +38,7 @@ On first use, after asking you once, setup installs into `~/.style-copy` (no adm
 Later, only when needed:
 
 - The Whisper large-v3-turbo model (about 1.6 GB) from Hugging Face on the first transcription
-- The reference video, from the link you give; browser cookies are used only if you approve it for a login-walled post
+- The reference video, from the link you give (public posts only; for a private post you save the file yourself)
 - Optional AI voice enhancer (Resemble Enhance, about 1.5 GB, from Hugging Face and PyTorch) only if you ask for studio sound and say yes
 - Optional Blender, through Homebrew, winget or snap, only if you say yes
 
