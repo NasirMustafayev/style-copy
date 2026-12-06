@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style Copy</title>
+<meta name="description" content="Bəyəndiyin videonun montaj stilini öz videona köçür. Claude Code üçün hazır skill paketi.">
+<meta property="og:title" content="Style Copy">
+<meta property="og:description" content="The style you saw on social media, on your own video. One ready package for Claude Code.">
+<meta property="og:image" content="https://nasirmustafayev.github.io/style-copy/social-preview.png">
+<meta property="og:url" content="https://nasirmustafayev.github.io/style-copy/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2256%22%20fill%3D%22%23141316%22/%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22dg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23e07a5f%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c79d60%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22dv%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23e07a5f%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c79d60%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x%3D%2240%22%20y%3D%2284%22%20width%3D%22112%22%20height%3D%22152%22%20rx%3D%2224%22%20fill%3D%22none%22%20stroke%3D%22%23ece8e1%22%20stroke-width%3D%2218%22/%3E%0A%3Cpath%20fill%3D%22url%28%23dv%29%22%20d%3D%22M49%20162C76%20146%20100%20172%20143%20154V214A17%2017%200%200%201%20126%20231H66A17%2017%200%200%201%2049%20214Z%22/%3E%0A%3Cg%20transform%3D%22translate%28-28%2018%29%20rotate%2840%20150%2096%29%22%3E%3Crect%20x%3D%22132%22%20y%3D%22-22%22%20width%3D%2236%22%20height%3D%2244%22%20rx%3D%2216%22%20fill%3D%22url%28%23dg%29%22/%3E%3Crect%20x%3D%22124%22%20y%3D%2222%22%20width%3D%2252%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%23ece8e1%22/%3E%3Cpath%20fill%3D%22%23ece8e1%22%20d%3D%22M136%2040H164V84L154%20100H146L136%2084Z%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, quiet and professional
+   IDEA an editing suite: a bin of finished clips, a list of tools you switch on to see where each was used
+   PICTURE the clip bin itself: real results, lit by the chosen capability
+   COLOUR warm charcoal ground, bone ink, one brass accent
+   TYPE Fraunces display + Work Sans text, Plex Mono only for commands
+   LAYOUT laptop: title left, install panel right, then capability list beside a 4-wide clip grid; phone: stacked, capabilities as a chip row */
+:root{color-scheme:dark;--bg:#141316;--raised:#1b191c;--card:#201e21;--ink:#ece8e1;--dim:#a39d93;--faint:#78726a;--accent:#c79d60;--line:#2d2a30;--soft:#222024;--display:'Fraunces',Georgia,serif;--body:'Work Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+img,video{max-width:100%}
+button{font:inherit;color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(24px,4vw)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0 0;font-size:14px;color:var(--dim)}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--display);font-weight:500;font-size:19px;color:var(--ink)}
+.brand .logo{width:42px;height:42px;margin:-10px -4px -10px -8px}
+.top a{color:var(--dim)}
+.tr{display:flex;align-items:center;gap:18px}
+.lang{display:flex;border:1px solid var(--line);border-radius:100px;padding:2px}
+.lang button{background:none;border:0;border-radius:100px;padding:4px 11px;font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--faint);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+.lang button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+footer a{color:var(--faint)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;padding:40px 0 44px;border-bottom:1px solid var(--soft)}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+.sub{color:var(--dim);font-size:17px;margin:0;max-width:540px}
+.no{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:20px 0 0}
+.no li{font-size:13.5px;color:var(--ink);border:1px solid var(--line);background:var(--raised);border-radius:100px;padding:5px 12px 5px 10px}
+.no li::before{content:'✓';color:var(--accent);margin-right:7px;font-weight:600}
+.panel{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:6px 18px 18px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 -18px 14px;padding:0 12px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:12px 8px 10px;color:var(--faint);cursor:pointer;font-size:14px;font-weight:500}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
+.tabs button:hover{color:var(--ink)}
+.pane[hidden]{display:none}
+.cmd{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 8px 8px 12px;margin-bottom:8px}
+.cmd code{flex:1;font:14px/1.4 var(--mono);overflow-wrap:anywhere;color:var(--ink)}
+.copy{flex-shrink:0;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:13px;color:var(--dim);cursor:pointer;min-width:84px}
+.copy:hover{color:var(--ink);border-color:var(--faint)}
+.copy.done{color:var(--accent);border-color:var(--accent)}
+.note{font-size:13.5px;color:var(--faint);margin:10px 0 0}
+.note b{color:var(--dim);font-weight:500}
+.dl{display:inline-block;background:var(--accent);color:#1a1612;font-weight:600;font-size:14px;border-radius:8px;padding:10px 16px;margin-bottom:12px}
+.dl:hover{text-decoration:none;filter:brightness(1.08)}
+.say{font-size:14px;color:var(--dim);margin:0 0 6px}
+section{padding:44px 0;border-bottom:1px solid var(--soft)}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(24px,3vw,30px);letter-spacing:-.01em;margin:0 0 6px}
+.lede{color:var(--faint);font-size:15px;margin:0 0 26px}
+.studio{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:start}
+.caps{display:flex;flex-direction:column;gap:2px;position:sticky;top:16px}
+.cap{display:block;width:100%;text-align:left;background:none;border:0;border-left:2px solid var(--line);padding:9px 0 9px 14px;cursor:pointer}
+.cap b{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:600;color:var(--dim)}
+.cap b span{font-weight:400;color:var(--faint);font-size:13px;font-variant-numeric:tabular-nums}
+.cap small{display:block;font-size:13px;line-height:1.45;color:var(--faint);margin-top:2px}
+.cap:hover b{color:var(--ink)}
+.cap[aria-pressed=true]{border-color:var(--accent)}
+.cap[aria-pressed=true] b{color:var(--ink)}
+.capdesc{display:none}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px}
+.piece{transition:opacity .25s}
+.grid.f .piece:not(.on):not(.cta){opacity:.2}
+.thumb{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#000;cursor:zoom-in;aspect-ratio:9/16}
+.thumb video{display:block;width:100%;height:100%;object-fit:cover}
+.thumb:hover{border-color:var(--faint)}
+.thumb:focus-visible,.cap:focus-visible,.copy:focus-visible,.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.piece h3{font-size:14px;font-weight:600;margin:10px 0 2px;line-height:1.35}
+.ref{font-size:13px;color:var(--faint);margin:0}
+.ref a{color:var(--dim);border-bottom:1px solid var(--line)}
+.ref a:hover{color:var(--accent);border-color:var(--accent);text-decoration:none}
+.cta .box{aspect-ratio:9/16;border:1px dashed var(--line);border-radius:8px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;background:var(--raised)}
+.cta .box p{font-family:var(--display);font-size:21px;line-height:1.2;margin:0 0 14px}
+.cta .box a{font-size:14px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.steps div{border-top:1px solid var(--line);padding-top:14px}
+.steps em{font-style:normal;font-family:var(--display);color:var(--accent);font-size:18px}
+.steps h3{font-size:16px;margin:4px 0 4px}
+.steps p{font-size:14.5px;color:var(--dim);margin:0}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--faint);font-weight:400}
+details[open] summary::after{content:'−'}
+details p,details ul{font-size:14.5px;color:var(--dim);margin:10px 0 0}
+details ul{padding-left:18px}
+details li{margin-bottom:6px}
+footer{padding:28px 0 48px;font-size:13px;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.vsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}
+.vs{margin:0;background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:14px}
+.vs-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.vs-row>div{position:relative}
+.vs-row video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#000}
+.vs-row i{font-style:normal;color:var(--accent);font-size:20px}
+.tag{position:absolute;top:8px;left:8px;font-size:11.5px;font-weight:600;letter-spacing:.03em;padding:3px 8px;border-radius:100px;background:rgba(20,19,22,.78);color:var(--dim);backdrop-filter:blur(4px)}
+.tag.res{background:var(--accent);color:#1a1612}
+.vs figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:12px}
+.vs figcaption b{font-size:14.5px;font-weight:600}
+@media(max-width:760px){.vsgrid{grid-template-columns:1fr}}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--raised);color:var(--ink);padding:0;max-width:min(860px,94vw);width:auto}
+dialog::backdrop{background:rgba(8,7,9,.82)}
+.lb{display:grid;grid-template-columns:auto minmax(0,300px);gap:24px;padding:20px;align-items:start}
+.lb video{display:block;height:min(78vh,720px);aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#000}
+.lb h3{font-family:var(--display);font-weight:500;font-size:24px;line-height:1.15;margin:4px 0 10px}
+.lb p{color:var(--dim);font-size:15px;margin:0 0 14px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.pills span{font-size:12.5px;color:var(--dim);border:1px solid var(--line);border-radius:100px;padding:3px 10px}
+.x{position:absolute;top:10px;right:10px;background:var(--card);border:1px solid var(--line);border-radius:50%;width:36px;height:36px;cursor:pointer;color:var(--dim);font-size:18px;line-height:1}
+@media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px}.studio{grid-template-columns:1fr;gap:18px}.caps{position:static;flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:none}.cap{flex-shrink:0;width:auto;border:1px solid var(--line);border-radius:100px;padding:7px 14px}.cap b{font-size:14px}.cap small,.cap b span{display:none}.cap[aria-pressed=true]{background:var(--card)}.capdesc{display:block;font-size:14px;color:var(--dim);margin:0;min-height:2.9em}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:28px;padding-top:28px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps,.faq{grid-template-columns:1fr;gap:18px}.faq{gap:0}.lb{grid-template-columns:1fr;justify-items:center}.lb video{height:min(62vh,560px)}.lb>div{width:100%}}
+@media(prefers-reduced-motion:reduce){.piece{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <span class="brand"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e07a5f"/><stop offset="1" stop-color="#c79d60"/></linearGradient><linearGradient id="av" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e07a5f"/><stop offset="1" stop-color="#c79d60"/></linearGradient></defs><rect x="46" y="76" width="96" height="160" rx="20" fill="none" stroke="#ece8e1" stroke-width="9"/>
+<path fill="url(#av)" d="M50.5 166C72 152 92 176 116 162S137.5 156 137.5 156V216A15.5 15.5 0 0 1 122 231.5H66A15.5 15.5 0 0 1 50.5 216Z"/>
+<g transform="translate(-26 6) rotate(40 150 96)"><rect x="138" y="-6" width="24" height="30" rx="11" fill="url(#ag)"/><rect x="132" y="24" width="36" height="9" rx="4.5" fill="#ece8e1"/><path fill="#ece8e1" d="M141 37H159V84L153 98H147L141 84Z"/></g>
+<circle cx="118" cy="134" r="6.5" fill="#e07a5f"/></svg>Style Copy</span>
+  <div class="tr">
+    <a href="#faq">Suallar</a>
+    <div class="lang" role="group" aria-label="Dil / Language"><button data-l="az" aria-pressed="true">AZ</button><button data-l="en" aria-pressed="false">EN</button></div>
+  </div>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>Sosial mediada gördüyün stil, öz videonda. Hazır bir paketdə.</h1>
+    <p class="sub">Adi AI söhbətində eyni nəticəni almaq üçün saatlarla prompt yazmalı, bir neçə AI alətini qurub tənzimləməli olursan. Style Copy-də bunların hamısı hazırdır: transkripsiya, fondan kəsmə, motion qrafika, 3D, musiqi və render alətləri paketin içindədir. Sən linki və öz videonu verirsən, o isə kamera hərəkətlərini, keçidləri və yazı animasiyalarını kadr-kadr ölçüb sənin görüntündə yenidən qurur.</p>
+    <ul class="no"><li>Montaj proqramı lazım deyil</li><li>Saatlarla prompt yazmaq lazım deyil</li><li>Alətləri ayrıca qurmaq lazım deyil</li></ul>
+  </div>
+  <div class="panel" id="install">
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" aria-controls="p-gh" id="t-gh">GitHub linki</button>
+      <button role="tab" aria-selected="false" aria-controls="p-zip" id="t-zip">ZIP yüklə</button>
+      <button role="tab" aria-selected="false" aria-controls="p-cc" id="t-cc">Claude Code əmri</button>
+    </div>
+    <div class="pane" id="p-gh" role="tabpanel">
+      <p class="say">Heç nə yükləmədən, Claude Code-a (və ya başqa AI agentinə) bunu yaz:</p>
+      <div class="cmd"><code>Bu GitHub repodakı skili mənim üçün quraşdır: https://github.com/NasirMustafayev/style-copy — skil plugins/style-copy/skills/style-copy qovluğundadır, onu öz skillər qovluğuna köçür, SKILL.md faylını oxu. Nəsə yükləməzdən əvvəl məndən icazə istə.</code><button class="copy">Kopyala</button></div>
+      <p class="note">Yeniləmək üçün: "style-copy skilini GitHub-dakı son versiyaya yenilə" yaz.</p>
+    </div>
+    <div class="pane" id="p-zip" role="tabpanel" hidden>
+      <a class="dl" href="https://github.com/NasirMustafayev/style-copy/releases/latest/download/style-copy.zip" target="_blank" rel="noopener">style-copy.zip yüklə</a>
+      <p class="say">Faylı Claude Code-a (və ya başqa AI agentinə) at və bunu yaz:</p>
+      <div class="cmd"><code>Bu skili mənim üçün quraşdır. Çatışmayan hər şeyi özün yüklə.</code><button class="copy">Kopyala</button></div>
+      <p class="note">İcazə istəyəndə "Bəli" de. Həmişə ən son versiya yüklənir.</p>
+    </div>
+    <div class="pane" id="p-cc" role="tabpanel" hidden>
+      <div class="cmd"><code>/plugin marketplace add NasirMustafayev/style-copy</code><button class="copy">Kopyala</button></div>
+      <div class="cmd"><code>/plugin install style-copy@style-copy</code><button class="copy">Kopyala</button></div>
+      <p class="note">Yalnız Claude Code üçün. Plugin birbaşa bu GitHub repodan quraşdırılır (rəsmi Claude kataloqunda hələ yoxdur). Yeniliklər bir əmrlə: <b>/plugin update style-copy@style-copy</b></p>
+    </div>
+  </div>
+</div>
+
+<section id="compare">
+  <h2>Reference və nəticə yan-yana</h2>
+  <p class="lede">Solda bəyəndiyim video, sağda Style Copy-nin həmin stili mənim görüntümə tətbiq etdiyi an. Hər ikisi bir neçə saniyəlik qısa kəsikdir.</p>
+  <div class="vsgrid">
+    <figure class="vs">
+      <div class="vs-row">
+        <div><span class="tag">Reference</span><video src="media/pair_dfrig2_ref.mp4" aria-label="Reference: @beyinix.az" muted loop playsinline preload="metadata"></video></div>
+        <i aria-hidden="true">→</i>
+        <div><span class="tag res">Nəticə</span><video src="media/pair_dfrig2_out.mp4" aria-label="3D yazı və işıq keçidləri" muted loop playsinline preload="metadata"></video></div>
+      </div>
+      <figcaption><b>3D yazı və işıq keçidləri</b><span class="ref">Reference: <a href="https://www.instagram.com/p/DfRiG2YM5Bg/" target="_blank" rel="noopener">@beyinix.az</a></span></figcaption>
+    </figure>
+    <figure class="vs">
+      <div class="vs-row">
+        <div><span class="tag">Reference</span><video src="media/pair_jumbo_ref.mp4" aria-label="Reference: @hamzajani.studio" muted loop playsinline preload="metadata"></video></div>
+        <i aria-hidden="true">→</i>
+        <div><span class="tag res">Nəticə</span><video src="media/pair_jumbo_out.mp4" aria-label="3D məhsul filmi" muted loop playsinline preload="metadata"></video></div>
+      </div>
+      <figcaption><b>3D məhsul filmi</b><span class="ref">Reference: <a href="https://www.tiktok.com/@hamzajani.studio/video/7592608217012686100" target="_blank" rel="noopener">@hamzajani.studio</a></span></figcaption>
+    </figure>
+    <figure class="vs">
+      <div class="vs-row">
+        <div><span class="tag">Reference</span><video src="media/pair_tenfold_ref.mp4" aria-label="Reference: @tenfoldmarc" muted loop playsinline preload="metadata"></video></div>
+        <i aria-hidden="true">→</i>
+        <div><span class="tag res">Nəticə</span><video src="media/pair_tenfold_out.mp4" aria-label="17 effekt bir videoda" muted loop playsinline preload="metadata"></video></div>
+      </div>
+      <figcaption><b>17 effekt bir videoda</b><span class="ref">Reference: <a href="https://www.tiktok.com/@tenfoldmarc/video/7702450797342231829" target="_blank" rel="noopener">@tenfoldmarc</a></span></figcaption>
+    </figure>
+    <figure class="vs">
+      <div class="vs-row">
+        <div><span class="tag">Reference</span><video src="media/pair_multiclip_ref.mp4" aria-label="Reference: @beyinix.az" muted loop playsinline preload="metadata"></video></div>
+        <i aria-hidden="true">→</i>
+        <div><span class="tag res">Nəticə</span><video src="media/pair_multiclip_out.mp4" aria-label="Çox-klipli montaj" muted loop playsinline preload="metadata"></video></div>
+      </div>
+      <figcaption><b>Çox-klipli montaj</b><span class="ref">Reference: <a href="https://www.instagram.com/p/DfRiG2YM5Bg/" target="_blank" rel="noopener">@beyinix.az</a></span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>Bu skillə hazırladığım videolar</h2>
+  <p class="lede">Bir bacarığı seç, onu istifadə edən nümunələr seçilir. Videoya klik edib böyüt.</p>
+  <div class="studio">
+    <div>
+      <div class="caps" id="caps">
+        <button class="cap" data-k="all" aria-pressed="true"><b>Hamısı<span></span></b><small>Bütün nümunələr</small></button>
+        <button class="cap" data-k="kamera" aria-pressed="false"><b>Kamera hərəkətləri<span></span></b><small>Zoom, sürətli yaxınlaşma, pan və geri çəkilmə, reference-dakı sürətlə.</small></button>
+        <button class="cap" data-k="kecid" aria-pressed="false"><b>Keçidlər<span></span></b><small>Whip, blur, flash, ağ keçid və zoom-through kəsmələr.</small></button>
+        <button class="cap" data-k="yazi" aria-pressed="false"><b>Yazı animasiyası<span></span></b><small>Hərf-hərf, söz-söz çıxan, parlayan başlıqlar və arxanda böyük sözlər.</small></button>
+        <button class="cap" data-k="qrafika" aria-pressed="false"><b>Motion qrafika<span></span></b><small>UI kartları, sayğaclar, qrafiklər, telefon maketləri, ikonlar.</small></button>
+        <button class="cap" data-k="3d" aria-pressed="false"><b>3D elementlər<span></span></b><small>Blender ilə 3D yazı, obyekt və kürələr. İstəyə görədir.</small></button>
+        <button class="cap" data-k="fon" aria-pressed="false"><b>Fon və kəsmə<span></span></b><small>Səni arxa fondan ayırır, yeni otaq və ya söz divarı qoyur.</small></button>
+        <button class="cap" data-k="uzsuz" aria-pressed="false"><b>Üzsüz videolar<span></span></b><small>Kamera olmadan, sənin mövzundan yazılan motion qrafika videosu.</small></button>
+      </div>
+      <p class="capdesc" id="capdesc">Bütün nümunələr</p>
+    </div>
+    <div class="grid" id="grid">
+      <div class="piece" data-t="yazi 3d fon kamera kecid">
+        <button class="thumb"><video src="media/dfrig2.mp4" aria-label="3D yazı və işıq keçidləri" muted loop playsinline preload="metadata"></video></button>
+        <h3>3D yazı və işıq keçidləri</h3>
+        <p class="ref">Reference: <a href="https://www.instagram.com/p/DfRiG2YM5Bg/" target="_blank" rel="noopener">@beyinix.az</a></p>
+        <p hidden>Arxamda üzən nəhəng 3D sözlər və işıldayan keçidlər. Bir Instagram reel-in effektlərini öz çəkdiyim görüntüyə köçürdü.</p>
+      </div>
+      <div class="piece" data-t="3d kamera kecid uzsuz">
+        <button class="thumb"><video src="media/jumbo.mp4" aria-label="3D məhsul filmi" muted loop playsinline preload="metadata"></video></button>
+        <h3>3D məhsul filmi</h3>
+        <p class="ref">Reference: <a href="https://www.tiktok.com/@hamzajani.studio/video/7592608217012686100" target="_blank" rel="noopener">@hamzajani.studio</a></p>
+        <p hidden>Bir serum reklamının fırlanma, makro və 3D kürə keçidlərini öz məhsuluma (Jumbo Peanuts) tətbiq etdi, Blender ilə.</p>
+      </div>
+      <div class="piece" data-t="kamera kecid yazi qrafika fon">
+        <button class="thumb"><video src="media/tenfold.mp4" aria-label="17 effekt bir videoda" muted loop playsinline preload="metadata"></video></button>
+        <h3>17 effekt bir videoda</h3>
+        <p class="ref">Reference: <a href="https://www.tiktok.com/@tenfoldmarc/video/7702450797342231829" target="_blank" rel="noopener">@tenfoldmarc</a></p>
+        <p hidden>Orbit, divar, UI dünyası, rəqəmsal zoom, telefon maketi, sayğac və daha çoxu: bir TikTok-dakı 17 effekti ardıcıl köçürdü.</p>
+      </div>
+      <div class="piece" data-t="kecid yazi 3d kamera">
+        <button class="thumb"><video src="media/multiclip.mp4" aria-label="Çox-klipli montaj" muted loop playsinline preload="metadata"></video></button>
+        <h3>Çox-klipli montaj</h3>
+        <p class="ref">Reference: <a href="https://www.instagram.com/p/DfRiG2YM5Bg/" target="_blank" rel="noopener">@beyinix.az</a></p>
+        <p hidden>Üç ayrı çəkdiyim klipi reference-in temposuna və 3D başlıq kartlarına uyğun bir videoda birləşdirdi.</p>
+      </div>
+      <div class="piece" data-t="uzsuz qrafika yazi 3d">
+        <button class="thumb"><video src="media/faceless.mp4" aria-label="Üzsüz izah videosu" muted loop playsinline preload="metadata"></video></button>
+        <h3>Üzsüz izah videosu</h3>
+        <p class="ref">Reference yoxdur, mövzudan yazılıb</p>
+        <p hidden>Kamera görüntüsü olmadan: telefon maketi, etiketlər, söz divarı və 3D formalarla, mənim səsimlə hazırlanan tam video.</p>
+      </div>
+      <div class="piece" data-t="3d uzsuz yazi kamera kecid">
+        <button class="thumb"><video src="media/showcut.mp4" aria-label="3D vitrin: Effektlər" muted loop playsinline preload="metadata"></video></button>
+        <h3>3D vitrin: Effektlər</h3>
+        <p class="ref">Reference yoxdur, orijinal</p>
+        <p hidden>Blender-də hazırlanan üzən 3D sözlər, işıq şüaları, zoom və keçidlərlə qısa üzsüz vitrin.</p>
+      </div>
+      <div class="piece" data-t="3d uzsuz qrafika kecid">
+        <button class="thumb"><video src="media/showmotion.mp4" aria-label="3D vitrin: Hərəkət" muted loop playsinline preload="metadata"></video></button>
+        <h3>3D vitrin: Hərəkət</h3>
+        <p class="ref">Reference yoxdur, orijinal</p>
+        <p hidden>3D yazılar, işıq topları və parıltılı başlıqlarla ikinci üzsüz vitrin.</p>
+      </div>
+      <div class="piece cta">
+        <div class="box"><p>Növbəti nümunə sənin videon ola bilər.</p><a href="#install">Quraşdır ↑</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Necə işləyir</h2>
+  <p class="lede">Hər addımda nə edəcəyini sənə göstərir, təsdiqindən sonra davam edir.</p>
+  <div class="steps">
+    <div><em>1</em><h3>Bəyəndiyin videonun linki</h3><p>Instagram, TikTok və ya YouTube. Bir neçə reference verib hər birindən nə götürəcəyini də seçə bilərsən.</p></div>
+    <div><em>2</em><h3>Öz görüntün və ya mövzun</h3><p>Telefonla çəkdiyin bir və ya bir neçə klip, məhsul şəkilləri, ya da üzsüz video üçün sadəcə mövzu.</p></div>
+    <div><em>3</em><h3>Plan, sonra hazır video</h3><p>Stili kadr-kadr ölçür, mətni və planı göstərir, təsdiqlədikdən sonra musiqi və səslərlə birlikdə hazırlayır.</p></div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>Suallar</h2>
+  <p class="lede">Quraşdırmadan əvvəl bilməli olduqların.</p>
+  <div class="faq">
+    <div>
+      <details open><summary>Nə lazımdır?</summary><p>Mac və ya Windows kompüter, Claude-un ödənişli planı (Claude Code ilə), internet və təxminən 5 GB boş yer. Lazımi alətləri ilk dəfə özü yükləyir, bir dəfə icazə soruşur.</p></details>
+      <details><summary>Yeniliklər necə gəlir?</summary><p>GitHub linki və ya ZIP faylla quraşdırsan, eyni addımı təkrarla və ya AI-a "style-copy skilini GitHub-dakı son versiyaya yenilə" yaz. Claude Code əmri ilə quraşdırsan: /plugin update style-copy@style-copy.</p></details>
+      <details><summary>3D üçün nə lazımdır?</summary><p>Reference-da 3D varsa, pulsuz Blender proqramını tövsiyə edir. Seçim sənindir: razılaşsan quraşdırmağa kömək edir, imtina etsən daha sadə variantla davam edir.</p></details>
+    </div>
+    <div>
+      <details><summary>Musiqi və səs?</summary><p>Reference-ın musiqisini istifadə etmir. Öz musiqin yoxdursa, eyni temp və əhval-ruhiyyədə orijinal musiqi, keçid səsləri yaradır. Səs yazını təmizləyə və fasilələri qısalda bilər.</p></details>
+      <details><summary>Başqa agentlərdə işləyir?</summary><p>Açıq Agent Skills (SKILL.md) formatındadır, amma yalnız Claude Code ilə yoxlanılıb. Mac-də yoxlanılıb; Windows və Linux hələ yoxlanılmayıb.</p></details>
+      <details><summary>Qaydalar</summary><ul><li>Yalnız stil köçürülür. Başqasının videosunu, loqosunu və ya musiqisini istifadə etmə.</li><li>Bəzi effektlər eynilə, bəziləri yaxın variantda alınır.</li><li>Yuxarıdakı reference-lar müəlliflərinə məxsusdur, burada yalnız link verilib.</li></ul></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Style Copy, açıq Agent Skills formatı, MIT lisenziyası</span>
+  <a href="https://github.com/NasirMustafayev/style-copy" target="_blank" rel="noopener">github.com/NasirMustafayev/style-copy</a>
+</footer>
+
+</div>
+
+<dialog id="lb" aria-label="Nümunə">
+  <button class="x" aria-label="Bağla">×</button>
+  <div class="lb">
+    <video id="lb-img" muted loop playsinline autoplay></video>
+    <div><h3 id="lb-title"></h3><p id="lb-desc"></p><div class="pills" id="lb-tags"></div><p class="ref" id="lb-ref"></p></div>
+  </div>
+</dialog>
+
+<script>
+{
+
+  const EN = {"Suallar": "FAQ", "GitHub linki": "GitHub link", "ZIP yüklə": "Download ZIP", "Claude Code əmri": "Claude Code command", "Heç nə yükləmədən, Claude Code-a (və ya başqa AI agentinə) bunu yaz:": "Nothing to download. Paste this into Claude Code (or another AI agent):", "Bu GitHub repodakı skili mənim üçün quraşdır: https://github.com/NasirMustafayev/style-copy — skil plugins/style-copy/skills/style-copy qovluğundadır, onu öz skillər qovluğuna köçür, SKILL.md faylını oxu. Nəsə yükləməzdən əvvəl məndən icazə istə.": "Install the skill from this GitHub repo for me: https://github.com/NasirMustafayev/style-copy — the skill is in the plugins/style-copy/skills/style-copy folder; copy it into your skills folder and read SKILL.md. Ask me before downloading anything.", "Yeniləmək üçün: \"style-copy skilini GitHub-dakı son versiyaya yenilə\" yaz.": "To update, write: \"Update the style-copy skill to the latest version on GitHub.\"", "style-copy.zip yüklə": "Download style-copy.zip", "Faylı Claude Code-a (və ya başqa AI agentinə) at və bunu yaz:": "Drop the file into Claude Code (or another AI agent) and write:", "Bu skili mənim üçün quraşdır. Çatışmayan hər şeyi özün yüklə.": "Install this skill for me. Download anything missing yourself.", "İcazə istəyəndə \"Bəli\" de. Həmişə ən son versiya yüklənir.": "Say \"Yes\" when it asks for permission. You always get the latest version.", "Yalnız Claude Code üçün. Plugin birbaşa bu GitHub repodan quraşdırılır (rəsmi Claude kataloqunda hələ yoxdur). Yeniliklər bir əmrlə:": "Claude Code only. The plugin installs straight from this GitHub repo (it is not in the official Claude directory yet). Updates with one command:", "Bu skillə hazırladığım videolar": "Videos I made with this skill", "Bir bacarığı seç, onu istifadə edən nümunələr seçilir. Videoya klik edib böyüt.": "Pick a capability to highlight the examples that use it. Click a video to enlarge it.", "Hamısı": "All", "Bütün nümunələr": "All examples", "Kamera hərəkətləri": "Camera moves", "Zoom, sürətli yaxınlaşma, pan və geri çəkilmə, reference-dakı sürətlə.": "Zooms, snap punch-ins, pans and pull-backs, at the reference's speed.", "Keçidlər": "Transitions", "Whip, blur, flash, ağ keçid və zoom-through kəsmələr.": "Whip, blur, flash, dip-to-white and zoom-through cuts.", "Yazı animasiyası": "Text animation", "Hərf-hərf, söz-söz çıxan, parlayan başlıqlar və arxanda böyük sözlər.": "Letter-by-letter and word-by-word text, glowing titles and big words behind you.", "Motion qrafika": "Motion graphics", "UI kartları, sayğaclar, qrafiklər, telefon maketləri, ikonlar.": "UI cards, counters, charts, phone mockups, icons.", "3D elementlər": "3D elements", "Blender ilə 3D yazı, obyekt və kürələr. İstəyə görədir.": "3D text, objects and spheres made in Blender. Optional.", "Fon və kəsmə": "Background and cutout", "Səni arxa fondan ayırır, yeni otaq və ya söz divarı qoyur.": "Cuts you out of the background and puts you in a new room or in front of a word wall.", "Üzsüz videolar": "Faceless videos", "Kamera olmadan, sənin mövzundan yazılan motion qrafika videosu.": "A motion-graphics video written from your topic, no camera needed.", "3D yazı və işıq keçidləri": "3D text and light transitions", "Arxamda üzən nəhəng 3D sözlər və işıldayan keçidlər. Bir Instagram reel-in effektlərini öz çəkdiyim görüntüyə köçürdü.": "Giant 3D words floating behind me and glowing transitions. It copied an Instagram reel's effects onto footage I shot myself.", "3D məhsul filmi": "3D product film", "Bir serum reklamının fırlanma, makro və 3D kürə keçidlərini öz məhsuluma (Jumbo Peanuts) tətbiq etdi, Blender ilə.": "It applied a serum ad's spins, macro shots and 3D sphere transitions to my own product (Jumbo Peanuts), with Blender.", "17 effekt bir videoda": "17 effects in one video", "Orbit, divar, UI dünyası, rəqəmsal zoom, telefon maketi, sayğac və daha çoxu: bir TikTok-dakı 17 effekti ardıcıl köçürdü.": "Orbit, wall, UI world, digital zoom, phone mockup, counter and more: it copied the 17 effects of one TikTok in order.", "Çox-klipli montaj": "Multi-clip edit", "Üç ayrı çəkdiyim klipi reference-in temposuna və 3D başlıq kartlarına uyğun bir videoda birləşdirdi.": "It joined three clips I shot separately into one video, matched to the reference's pace and 3D title cards.", "Üzsüz izah videosu": "Faceless explainer", "Reference yoxdur, mövzudan yazılıb": "No reference, written from a topic", "Kamera görüntüsü olmadan: telefon maketi, etiketlər, söz divarı və 3D formalarla, mənim səsimlə hazırlanan tam video.": "No camera footage: a full video with a phone mockup, labels, a word wall and 3D shapes, with my voice.", "3D vitrin: Effektlər": "3D showcase: Effects", "Reference yoxdur, orijinal": "No reference, original", "Blender-də hazırlanan üzən 3D sözlər, işıq şüaları, zoom və keçidlərlə qısa üzsüz vitrin.": "A short faceless showcase with floating 3D words made in Blender, light rays, zooms and transitions.", "3D vitrin: Hərəkət": "3D showcase: Motion", "3D yazılar, işıq topları və parıltılı başlıqlarla ikinci üzsüz vitrin.": "A second faceless showcase with 3D text, light orbs and glowing titles.", "Növbəti nümunə sənin videon ola bilər.": "Your video could be the next example.", "Quraşdır ↑": "Install ↑", "Necə işləyir": "How it works", "Hər addımda nə edəcəyini sənə göstərir, təsdiqindən sonra davam edir.": "It shows you what it will do at every step and continues after you approve.", "Bəyəndiyin videonun linki": "The link to a video you like", "Instagram, TikTok və ya YouTube. Bir neçə reference verib hər birindən nə götürəcəyini də seçə bilərsən.": "Instagram, TikTok or YouTube. You can give several references and choose what to take from each.", "Öz görüntün və ya mövzun": "Your footage or your topic", "Telefonla çəkdiyin bir və ya bir neçə klip, məhsul şəkilləri, ya da üzsüz video üçün sadəcə mövzu.": "One or more clips shot on your phone, product photos, or just a topic for a faceless video.", "Plan, sonra hazır video": "A plan, then the finished video", "Stili kadr-kadr ölçür, mətni və planı göstərir, təsdiqlədikdən sonra musiqi və səslərlə birlikdə hazırlayır.": "It measures the style frame by frame, shows you the text and the plan, and after you approve builds the video with music and sound effects.", "Quraşdırmadan əvvəl bilməli olduqların.": "What to know before installing.", "Nə lazımdır?": "What do I need?", "Mac və ya Windows kompüter, Claude-un ödənişli planı (Claude Code ilə), internet və təxminən 5 GB boş yer. Lazımi alətləri ilk dəfə özü yükləyir, bir dəfə icazə soruşur.": "A Mac or Windows computer, a paid Claude plan (with Claude Code), internet and about 5 GB of free space. It downloads the tools it needs on first use, asking you once.", "Yeniliklər necə gəlir?": "How do updates arrive?", "GitHub linki və ya ZIP faylla quraşdırsan, eyni addımı təkrarla və ya AI-a \"style-copy skilini GitHub-dakı son versiyaya yenilə\" yaz. Claude Code əmri ilə quraşdırsan: /plugin update style-copy@style-copy.": "If you installed with the GitHub link or the ZIP, repeat the same step or tell your AI \"Update the style-copy skill to the latest version on GitHub\". If you used the Claude Code command: /plugin update style-copy@style-copy.", "3D üçün nə lazımdır?": "What does 3D need?", "Reference-da 3D varsa, pulsuz Blender proqramını tövsiyə edir. Seçim sənindir: razılaşsan quraşdırmağa kömək edir, imtina etsən daha sadə variantla davam edir.": "If the reference has 3D, it recommends the free Blender app. It's your choice: say yes and it helps you install it, say no and it continues with a simpler version.", "Musiqi və səs?": "Music and sound?", "Reference-ın musiqisini istifadə etmir. Öz musiqin yoxdursa, eyni temp və əhval-ruhiyyədə orijinal musiqi, keçid səsləri yaradır. Səs yazını təmizləyə və fasilələri qısalda bilər.": "It never uses the reference's music. If you have no music of your own, it makes original music in the same tempo and mood, plus transition sounds. It can clean up your voice recording and shorten pauses.", "Başqa agentlərdə işləyir?": "Does it work in other agents?", "Açıq Agent Skills (SKILL.md) formatındadır, amma yalnız Claude Code ilə yoxlanılıb. Mac-də yoxlanılıb; Windows və Linux hələ yoxlanılmayıb.": "It uses the open Agent Skills (SKILL.md) format but has only been tested with Claude Code. Tested on Mac; Windows and Linux are not tested yet.", "Qaydalar": "Rules", "Yalnız stil köçürülür. Başqasının videosunu, loqosunu və ya musiqisini istifadə etmə.": "Only the style is copied. Don't use someone else's footage, logo or music.", "Bəzi effektlər eynilə, bəziləri yaxın variantda alınır.": "Some effects come out exact, others as a close version.", "Yuxarıdakı reference-lar müəlliflərinə məxsusdur, burada yalnız link verilib.": "The references above belong to their creators; they are only linked here.", "Style Copy, açıq Agent Skills formatı, MIT lisenziyası": "Style Copy, open Agent Skills format, MIT license", "Nümunə": "Example", "Bağla": "Close", "Sosial mediada gördüyün stil, öz videonda. Hazır bir paketdə.": "The style you saw on social media, on your own video. In one ready package.", "Adi AI söhbətində eyni nəticəni almaq üçün saatlarla prompt yazmalı, bir neçə AI alətini qurub tənzimləməli olursan. Style Copy-də bunların hamısı hazırdır: transkripsiya, fondan kəsmə, motion qrafika, 3D, musiqi və render alətləri paketin içindədir. Sən linki və öz videonu verirsən, o isə kamera hərəkətlərini, keçidləri və yazı animasiyalarını kadr-kadr ölçüb sənin görüntündə yenidən qurur.": "Getting the same result from a plain AI chat means hours of prompting and setting up and tuning several AI tools. Style Copy has all of it ready: transcription, background cutout, motion graphics, 3D, music and rendering tools come in the package. You give the link and your own video; it measures the camera moves, transitions and text animations frame by frame and rebuilds them on your footage.", "Montaj proqramı lazım deyil": "No editing software", "Saatlarla prompt yazmaq lazım deyil": "No hours of prompting", "Alətləri ayrıca qurmaq lazım deyil": "No tools to set up yourself", "Reference və nəticə yan-yana": "Reference and result, side by side", "Solda bəyəndiyim video, sağda Style Copy-nin həmin stili mənim görüntümə tətbiq etdiyi an. Hər ikisi bir neçə saniyəlik qısa kəsikdir.": "On the left, the video I liked; on the right, the moment Style Copy applied that style to my own footage. Both are short clips of a few seconds.", "Nəticə": "Result"};
+  const UI = {az:{n:'nümunə',copy:'Kopyala',copied:'Kopyalandı',sel:'Seçildi, ⌘C'},en:{n:'examples',copy:'Copy',copied:'Copied',sel:'Selected, ⌘C'}};
+  let lang = 'az';
+  const orig = new Map();
+  const nodes = [];
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) { const n = walk.currentNode; const k = n.nodeValue.trim(); if (EN[k]) nodes.push([n, n.nodeValue, n.nodeValue.replace(k, EN[k])]); }
+  const attrs = [];
+  document.querySelectorAll('[alt],[aria-label]').forEach(el => ['alt','aria-label'].forEach(a => { const v = el.getAttribute(a); if (v && EN[v]) attrs.push([el, a, v, EN[v]]); }));
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    nodes.forEach(([n, az, en]) => n.nodeValue = l === 'en' ? en : az);
+    attrs.forEach(([el, a, az, en]) => el.setAttribute(a, l === 'en' ? en : az));
+    document.querySelectorAll('.copy').forEach(b => { b.textContent = UI[l].copy; b.classList.remove('done'); });
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l ? 'true' : 'false'));
+    const on = document.querySelector('.cap[aria-pressed=true]'); if (on) on.click();
+    try { localStorage.setItem('sc-lang', l); } catch (e) {}
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+  const namesAz = {kamera:'Kamera hərəkətləri',kecid:'Keçidlər',yazi:'Yazı animasiyası',qrafika:'Motion qrafika','3d':'3D elementlər',fon:'Fon və kəsmə',uzsuz:'Üzsüz videolar'};
+  const name = t => lang === 'en' ? EN[namesAz[t]] : namesAz[t];
+  const grid = document.getElementById('grid');
+  const pieces = [...grid.querySelectorAll('.piece:not(.cta)')];
+  const caps = [...document.querySelectorAll('.cap')];
+  const capdesc = document.getElementById('capdesc');
+  caps.forEach(c => {
+    const k = c.dataset.k;
+    const n = k === 'all' ? pieces.length : pieces.filter(p => p.dataset.t.split(' ').includes(k)).length;
+    c.querySelector('b span').textContent = n;
+    c.addEventListener('click', () => {
+      caps.forEach(o => o.setAttribute('aria-pressed', o === c ? 'true' : 'false'));
+      grid.classList.toggle('f', k !== 'all');
+      pieces.forEach(p => p.classList.toggle('on', k === 'all' || p.dataset.t.split(' ').includes(k)));
+      capdesc.textContent = c.querySelector('small').textContent + (k === 'all' ? '' : ' (' + n + ' ' + UI[lang].n + ')');
+    });
+  });
+
+  const lb = document.getElementById('lb');
+  pieces.forEach(p => p.querySelector('.thumb').addEventListener('click', () => {
+    const img = p.querySelector('video');
+    const lbv = document.getElementById('lb-img'); lbv.src = img.currentSrc || img.src; lbv.setAttribute('aria-label', img.getAttribute('aria-label')); lbv.play().catch(()=>{});
+    document.getElementById('lb-title').textContent = p.querySelector('h3').textContent;
+    document.getElementById('lb-desc').textContent = p.querySelector('p[hidden]').textContent;
+    const tags = document.getElementById('lb-tags');
+    tags.replaceChildren(...p.dataset.t.split(' ').map(t => { const s = document.createElement('span'); s.textContent = name(t); return s; }));
+    document.getElementById('lb-ref').replaceChildren(...[...p.querySelector('.ref').childNodes].map(n => n.cloneNode(true)));
+    if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
+  }));
+  lb.querySelector('.x').addEventListener('click', () => lb.close());
+  lb.addEventListener('close', () => document.getElementById('lb-img').pause());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
+  const tabs = [...document.querySelectorAll('.tabs button')];
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(o => {
+      o.setAttribute('aria-selected', o === t ? 'true' : 'false');
+      document.getElementById(o.getAttribute('aria-controls')).hidden = o !== t;
+    });
+  }));
+
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+    const code = b.previousElementSibling;
+    const text = code.textContent;
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+      const r = document.createRange(); r.selectNodeContents(code);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { ok = document.execCommand('copy'); } catch (e2) {}
+    }
+    b.textContent = ok ? UI[lang].copied : UI[lang].sel;
+    b.classList.add('done');
+    setTimeout(() => { b.textContent = UI[lang].copy; b.classList.remove('done'); }, 1800);
+  }));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.play().catch(()=>{}); else e.target.pause(); }), {rootMargin: '200px'});
+  document.querySelectorAll('.thumb video, .vs-row video').forEach(v => io.observe(v));
+  try { if (localStorage.getItem('sc-lang') === 'en') setLang('en'); } catch (e) {}
+}
+</script>
+</body>
+</html>
