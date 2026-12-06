@@ -225,8 +225,11 @@ Then send the user **one** message in their language with everything you need, a
   Attach it, or I can make it with text and music only." With an audio file they already
   sent, show its transcript for correction instead of asking for a script.
 - **Music**: "Do you have a music track you own the rights to? Send the file. Otherwise I will make
-  an original one in the reference's tempo and mood." Never use the reference's music or a song from
-  the internet; a borrowed track can get the post muted or removed.
+  an original one in the reference's tempo and mood." If the video is for Instagram or Facebook, add
+  a third choice: a track from Meta's free Sound Collection that matches the reference's mood and tempo
+  (allowed on Instagram and Facebook only; see `references/meta-sounds.md`). Never use the
+  reference's music or any other song from the internet; a borrowed track can get the post muted or
+  removed.
 - **Product images** (if they sent none): "Do you want your product, screenshots or logo in the
   video? Attach the pictures." With pictures already sent, list which one you will show where.
 - With a horizontal reference: the horizontal, vertical or both question (see Format above).
@@ -273,9 +276,10 @@ the reference moves, not captions on the original footage. Required:
   The voice argument is `user.mp4` (their camera sound), `work/public/voice.wav` (their audio file)
   or `none` (faceless without narration). `voice_start` delays their audio; `original` with
   `original_volume` keeps the camera's room sound faintly under a different voice.
-- **Real transition sounds for Instagram/Facebook** (optional): when the video is for Instagram or
-  Facebook, offer real whooshes from Meta's free Sound Collection (allowed on Meta platforms only).
-  Read `references/meta-sounds.md` for how to get them and place them with `sfx_files`.
+- **Meta music and sounds for Instagram/Facebook** (optional): when the video is for Instagram or
+  Facebook, offer background music and real transition sounds from Meta's free Sound Collection
+  (allowed on Meta platforms only). Read `references/meta-sounds.md` for how to find, get and place
+  them (`music_file`, `sfx_files`).
 
 Do not use any creator's footage, logo, handle, watermark or music.
 
