@@ -14,6 +14,21 @@ You *could* hand any social video to an AI chat and ask for the same edit, but g
 
 Give it the link to an Instagram, TikTok or YouTube video and your own clip. Style Copy measures that video frame by frame (cuts, camera moves, transitions, text animation, motion graphics, 3D elements, background, sound), shows you a plan, and after you approve rebuilds that style on your footage. It can also make a faceless motion-graphics video from a topic you describe.
 
+## 💻 Minimum system requirements
+
+Everything runs on your own computer, so the computer matters: the stronger it is, the faster your video is ready.
+
+| | Minimum | Recommended |
+|---|---|---|
+| **Computer** | Mac with Apple Silicon (M1 or newer), or Windows 10/11 64-bit | Mac with M1 Pro or stronger |
+| **Memory (RAM)** | 8 GB | 16 GB or more |
+| **Free disk space** | 10 GB | 20 GB (tools take ~5 GB, the rest is for your videos) |
+| **Graphics card** | Not needed | Apple Silicon, or NVIDIA on Windows, makes it faster |
+| **Account** | A paid Claude plan (with Claude Code) | |
+| **Internet** | Needed for the first setup (~5 GB download) and to fetch reference videos | |
+
+Tested on a MacBook Pro M1 Pro with 16 GB RAM. Windows, Linux and Intel Macs are **not tested yet** (Intel Macs will be slower). Optional extras: Blender for 3D (~1 GB more), the AI voice enhancer (~1.5 GB more).
+
 ## 🚀 Install (3 ways)
 
 ### 1️⃣ Give your AI the GitHub link (easiest)
@@ -69,19 +84,13 @@ The agent must be able to:
 - write and fix code
 - download the tools it needs from the internet
 
-A plain web or phone chat will most likely not be enough.
+A plain web or phone chat will most likely not be enough. The computer still needs to meet the [system requirements](#-minimum-system-requirements).
 
 **To install:** use way 1 (GitHub link) or way 2 (ZIP file) above.
 
 If the `/style-copy` command doesn't work, say it in plain words: *"Use the style-copy skill to apply the style of the video at this link to my video."*
 
 Result quality can vary with the AI model you use.
-
-## What you need
-
-- A Mac or Windows computer
-- A paid Claude plan (with Claude Code), or another agent that meets the requirements above
-- Internet and about 5 GB of free disk space
 
 ## Current status
 
@@ -120,6 +129,21 @@ The skill's own code is shared under the [MIT license](LICENSE). Tools installed
 - ✅ **Alətləri ayrıca qurmaq lazım deyil:** transkripsiya, fondan kəsmə, motion qrafika, 3D, musiqi və render alətləri paketin içindədir, bir dəfə icazə alıb özü quraşdırır.
 
 Instagram, TikTok və ya YouTube videosunun linkini və öz videonu verirsən. Style Copy həmin videonu kadr-kadr ölçür (kəsmələr, kamera hərəkətləri, keçidlər, yazı animasiyası, motion qrafika, 3D elementlər, fon, səs), sənə plan göstərir və təsdiqindən sonra o stili sənin görüntündə yenidən qurur. Mövzunu yazsan, üzsüz motion qrafika videosu da hazırlaya bilər.
+
+### 💻 Minimal sistem tələbləri
+
+Hər şey sənin kompüterində işləyir, ona görə kompüter önəmlidir: nə qədər güclü olsa, video o qədər tez hazır olur.
+
+| | Minimum | Tövsiyə |
+|---|---|---|
+| **Kompüter** | Apple Silicon çipli Mac (M1 və ya yeni) və ya Windows 10/11 64-bit | M1 Pro və ya daha güclü Mac |
+| **Yaddaş (RAM)** | 8 GB | 16 GB və ya çox |
+| **Boş yer** | 10 GB | 20 GB (alətlər ~5 GB, qalanı videoların üçün) |
+| **Qrafik kart** | Lazım deyil | Apple Silicon və ya Windows-da NVIDIA işi sürətləndirir |
+| **Hesab** | Claude-un ödənişli planı (Claude Code ilə) | |
+| **İnternet** | İlk quraşdırma (~5 GB yükləmə) və reference videoları yükləmək üçün | |
+
+MacBook Pro M1 Pro, 16 GB RAM üzərində yoxlanılıb. Windows, Linux və Intel Mac **hələ yoxlanılmayıb** (Intel Mac-də daha yavaş olacaq). İstəyə görə əlavələr: 3D üçün Blender (+~1 GB), AI səs təmizləyici (+~1,5 GB).
 
 ### 🚀 Quraşdır (3 üsul)
 
@@ -172,19 +196,13 @@ Agent bunları bacarmalıdır:
 - kod yazmaq və düzəltmək
 - internetdən lazımi alətləri yükləmək
 
-Adi veb və ya telefon söhbəti çox güman ki, kifayət etməyəcək.
+Adi veb və ya telefon söhbəti çox güman ki, kifayət etməyəcək. Kompüter yenə də [sistem tələblərinə](#-minimal-sistem-tələbləri) cavab verməlidir.
 
 **Quraşdırmaq üçün:** yuxarıdakı 1-ci (GitHub linki) və ya 2-ci (ZIP faylı) üsuldan istifadə et.
 
 `/style-copy` əmri işləməsə, adi sözlərlə yaz: *"style-copy skilindən istifadə edib bu linkdəki videonun stilini mənim videoma tətbiq et."*
 
 Nəticənin keyfiyyəti istifadə etdiyin süni intellekt modelindən asılı olaraq fərqlənə bilər.
-
-### Sənə lazımdır
-
-- Mac və ya Windows kompüter
-- Claude-un ödənişli planı (Claude Code ilə) və ya yuxarıdakı tələblərə cavab verən başqa agent
-- İnternet və təxminən 5 GB boş yer
 
 ### Hazırkı vəziyyət
 

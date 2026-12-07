@@ -46,9 +46,12 @@ No data is sent to any other service. Nothing is collected about you.
 
 ## Requirements
 
-- macOS or Windows (tested on macOS; Windows and Linux untested)
+- Mac with Apple Silicon (M1 or newer) or Windows 10/11 64-bit (tested on a MacBook Pro M1 Pro, 16 GB RAM; Windows, Linux and Intel Macs untested)
+- At least 8 GB RAM (16 GB recommended)
+- At least 10 GB free disk space (20 GB recommended; the tools take about 5 GB)
 - Claude Code on a paid Claude plan
-- Internet for setup, and about 5 GB of free disk space
+- Internet for setup (about 5 GB download)
+- No graphics card needed; Apple Silicon or an NVIDIA GPU makes it faster
 
 ## Rules
 

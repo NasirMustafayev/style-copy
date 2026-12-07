@@ -6,9 +6,13 @@ Texniki bilik lazım deyil. Heç bir kod yazmırsan, hər şeyi süni intellektd
 
 ## Sənə nə lazımdır?
 
-- Kompüter (Mac və ya Windows)
+- Kompüter: Apple Silicon çipli Mac (M1 və ya yeni) və ya Windows 10/11 64-bit
+- Ən azı **8 GB RAM** (16 GB tövsiyə olunur)
+- Ən azı **10 GB boş yer** (20 GB tövsiyə olunur)
 - **Claude** proqramı, içində **Claude Code** bölməsi ilə (ödənişli plan tələb olunur). Rəsmi saytdan yüklə: https://claude.com/download
-- İnternet və təxminən **5 GB boş yer**
+- İnternet (ilk quraşdırmada təxminən 5 GB yükləmə)
+
+Hər şey sənin kompüterində işləyir: kompüter nə qədər güclü olsa, video o qədər tez hazır olur. Ətraflı: [sistem tələbləri](README.md#-minimal-sistem-tələbləri).
 
 ## Quraşdırma (cəmi bir dəfə)
 
