@@ -82,7 +82,7 @@ h2{font-family:var(--display);font-weight:500;font-size:clamp(24px,3vw,30px);let
 .piece{transition:opacity .25s}
 .grid.f .piece:not(.on):not(.cta){opacity:.2}
 .thumb{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#000;cursor:zoom-in;aspect-ratio:9/16}
-.thumb video{display:block;width:100%;height:100%;object-fit:cover}
+.thumb img,.thumb video{display:block;width:100%;height:100%;object-fit:cover}
 .thumb:hover{border-color:var(--faint)}
 .thumb:focus-visible,.cap:focus-visible,.copy:focus-visible,.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .piece h3{font-size:14px;font-weight:600;margin:10px 0 2px;line-height:1.35}
@@ -111,7 +111,7 @@ footer{padding:28px 0 48px;font-size:13px;color:var(--faint);display:flex;justif
 .vs{margin:0;background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:14px}
 .vs-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
 .vs-row>div{position:relative}
-.vs-row video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#000}
+.vs-row img,.vs-row video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#000}
 .vs-row i{font-style:normal;color:var(--accent);font-size:20px}
 .tag{position:absolute;top:8px;left:8px;font-size:11.5px;font-weight:600;letter-spacing:.03em;padding:3px 8px;border-radius:100px;background:rgba(20,19,22,.78);color:var(--dim);backdrop-filter:blur(4px)}
 .tag.res{background:var(--accent);color:#1a1612}
@@ -121,14 +121,14 @@ footer{padding:28px 0 48px;font-size:13px;color:var(--faint);display:flex;justif
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--raised);color:var(--ink);padding:0;max-width:min(860px,94vw);width:auto}
 dialog::backdrop{background:rgba(8,7,9,.82)}
 .lb{display:grid;grid-template-columns:auto minmax(0,300px);gap:24px;padding:20px;align-items:start}
-.lb video{display:block;height:min(78vh,720px);aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#000}
+.lb img,.lb video{display:block;height:min(78vh,720px);aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#000}
 .lb h3{font-family:var(--display);font-weight:500;font-size:24px;line-height:1.15;margin:4px 0 10px}
 .lb p{color:var(--dim);font-size:15px;margin:0 0 14px}
 .pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .pills span{font-size:12.5px;color:var(--dim);border:1px solid var(--line);border-radius:100px;padding:3px 10px}
 .x{position:absolute;top:10px;right:10px;background:var(--card);border:1px solid var(--line);border-radius:50%;width:36px;height:36px;cursor:pointer;color:var(--dim);font-size:18px;line-height:1}
 @media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px}.studio{grid-template-columns:1fr;gap:18px}.caps{position:static;flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:none}.cap{flex-shrink:0;width:auto;border:1px solid var(--line);border-radius:100px;padding:7px 14px}.cap b{font-size:14px}.cap small,.cap b span{display:none}.cap[aria-pressed=true]{background:var(--card)}.capdesc{display:block;font-size:14px;color:var(--dim);margin:0;min-height:2.9em}}
-@media(max-width:760px){.hero{grid-template-columns:1fr;gap:28px;padding-top:28px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps,.faq{grid-template-columns:1fr;gap:18px}.faq{gap:0}.lb{grid-template-columns:1fr;justify-items:center}.lb video{height:min(62vh,560px)}.lb>div{width:100%}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:28px;padding-top:28px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps,.faq{grid-template-columns:1fr;gap:18px}.faq{gap:0}.lb{grid-template-columns:1fr;justify-items:center}.lb img,.lb video{height:min(62vh,560px)}.lb>div{width:100%}}
 @media(prefers-reduced-motion:reduce){.piece{transition:none}}
 .req{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.req>div{background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.req small{display:block;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--faint)}.req b{display:block;font-family:var(--display);font-weight:500;font-size:21px;line-height:1.25;margin:6px 0 4px}.req span{display:block;font-size:13.5px;color:var(--dim)}.req em{font-style:normal;color:var(--accent)}#req .note{margin-top:14px}@media(max-width:900px){.req{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.req{grid-template-columns:1fr}}
 </style>
@@ -197,33 +197,33 @@ dialog::backdrop{background:rgba(8,7,9,.82)}
   <div class="vsgrid">
     <figure class="vs">
       <div class="vs-row">
-        <div><span class="tag">Reference</span><video src="media/pair_dfrig2_ref.mp4" poster="media/poster/pair_dfrig2_ref.jpg" aria-label="Reference: @beyinix.az" muted loop playsinline autoplay preload="auto"></video></div>
+        <div><span class="tag">Reference</span><img src="media/anim/pair_dfrig2_ref.webp" alt="Reference: @beyinix.az" loading="lazy"></div>
         <i aria-hidden="true">→</i>
-        <div><span class="tag res">Nəticə</span><video src="media/pair_dfrig2_out.mp4" poster="media/poster/pair_dfrig2_out.jpg" aria-label="3D yazı və işıq keçidləri" muted loop playsinline autoplay preload="auto"></video></div>
+        <div><span class="tag res">Nəticə</span><img src="media/anim/pair_dfrig2_out.webp" alt="3D yazı və işıq keçidləri" loading="lazy"></div>
       </div>
       <figcaption><b>3D yazı və işıq keçidləri</b><span class="ref">Reference: <a href="https://www.instagram.com/p/DfRiG2YM5Bg/" target="_blank" rel="noopener">@beyinix.az</a></span></figcaption>
     </figure>
     <figure class="vs">
       <div class="vs-row">
-        <div><span class="tag">Reference</span><video src="media/pair_jumbo_ref.mp4" poster="media/poster/pair_jumbo_ref.jpg" aria-label="Reference: @hamzajani.studio" muted loop playsinline autoplay preload="auto"></video></div>
+        <div><span class="tag">Reference</span><img src="media/anim/pair_jumbo_ref.webp" alt="Reference: @hamzajani.studio" loading="lazy"></div>
         <i aria-hidden="true">→</i>
-        <div><span class="tag res">Nəticə</span><video src="media/pair_jumbo_out.mp4" poster="media/poster/pair_jumbo_out.jpg" aria-label="3D məhsul filmi" muted loop playsinline autoplay preload="auto"></video></div>
+        <div><span class="tag res">Nəticə</span><img src="media/anim/pair_jumbo_out.webp" alt="3D məhsul filmi" loading="lazy"></div>
       </div>
       <figcaption><b>3D məhsul filmi</b><span class="ref">Reference: <a href="https://www.tiktok.com/@hamzajani.studio/video/7592608217012686100" target="_blank" rel="noopener">@hamzajani.studio</a></span></figcaption>
     </figure>
     <figure class="vs">
       <div class="vs-row">
-        <div><span class="tag">Reference</span><video src="media/pair_tenfold_ref.mp4" poster="media/poster/pair_tenfold_ref.jpg" aria-label="Reference: @tenfoldmarc" muted loop playsinline autoplay preload="auto"></video></div>
+        <div><span class="tag">Reference</span><img src="media/anim/pair_tenfold_ref.webp" alt="Reference: @tenfoldmarc" loading="lazy"></div>
         <i aria-hidden="true">→</i>
-        <div><span class="tag res">Nəticə</span><video src="media/pair_tenfold_out.mp4" poster="media/poster/pair_tenfold_out.jpg" aria-label="17 effekt bir videoda" muted loop playsinline autoplay preload="auto"></video></div>
+        <div><span class="tag res">Nəticə</span><img src="media/anim/pair_tenfold_out.webp" alt="17 effekt bir videoda" loading="lazy"></div>
       </div>
       <figcaption><b>17 effekt bir videoda</b><span class="ref">Reference: <a href="https://www.tiktok.com/@tenfoldmarc/video/7702450797342231829" target="_blank" rel="noopener">@tenfoldmarc</a></span></figcaption>
     </figure>
     <figure class="vs">
       <div class="vs-row">
-        <div><span class="tag">Reference</span><video src="media/pair_multiclip_ref.mp4" poster="media/poster/pair_multiclip_ref.jpg" aria-label="Reference: @beyinix.az" muted loop playsinline autoplay preload="auto"></video></div>
+        <div><span class="tag">Reference</span><img src="media/anim/pair_multiclip_ref.webp" alt="Reference: @beyinix.az" loading="lazy"></div>
         <i aria-hidden="true">→</i>
-        <div><span class="tag res">Nəticə</span><video src="media/pair_multiclip_out.mp4" poster="media/poster/pair_multiclip_out.jpg" aria-label="Çox-klipli montaj" muted loop playsinline autoplay preload="auto"></video></div>
+        <div><span class="tag res">Nəticə</span><img src="media/anim/pair_multiclip_out.webp" alt="Çox-klipli montaj" loading="lazy"></div>
       </div>
       <figcaption><b>Çox-klipli montaj</b><span class="ref">Reference: <a href="https://www.instagram.com/p/DfRiG2YM5Bg/" target="_blank" rel="noopener">@beyinix.az</a></span></figcaption>
     </figure>
@@ -249,43 +249,43 @@ dialog::backdrop{background:rgba(8,7,9,.82)}
     </div>
     <div class="grid" id="grid">
       <div class="piece" data-t="yazi 3d fon kamera kecid">
-        <button class="thumb"><video src="media/dfrig2.mp4" poster="media/poster/dfrig2.jpg" aria-label="3D yazı və işıq keçidləri" muted loop playsinline autoplay preload="auto"></video></button>
+        <button class="thumb"><img src="media/anim/dfrig2.webp" alt="3D yazı və işıq keçidləri" loading="lazy"></button>
         <h3>3D yazı və işıq keçidləri</h3>
         <p class="ref">Reference: <a href="https://www.instagram.com/p/DfRiG2YM5Bg/" target="_blank" rel="noopener">@beyinix.az</a></p>
         <p hidden>Arxamda üzən nəhəng 3D sözlər və işıldayan keçidlər. Bir Instagram reel-in effektlərini öz çəkdiyim görüntüyə köçürdü.</p>
       </div>
       <div class="piece" data-t="3d kamera kecid uzsuz">
-        <button class="thumb"><video src="media/jumbo.mp4" poster="media/poster/jumbo.jpg" aria-label="3D məhsul filmi" muted loop playsinline autoplay preload="auto"></video></button>
+        <button class="thumb"><img src="media/anim/jumbo.webp" alt="3D məhsul filmi" loading="lazy"></button>
         <h3>3D məhsul filmi</h3>
         <p class="ref">Reference: <a href="https://www.tiktok.com/@hamzajani.studio/video/7592608217012686100" target="_blank" rel="noopener">@hamzajani.studio</a></p>
         <p hidden>Bir serum reklamının fırlanma, makro və 3D kürə keçidlərini öz məhsuluma (Jumbo Peanuts) tətbiq etdi, Blender ilə.</p>
       </div>
       <div class="piece" data-t="kamera kecid yazi qrafika fon">
-        <button class="thumb"><video src="media/tenfold.mp4" poster="media/poster/tenfold.jpg" aria-label="17 effekt bir videoda" muted loop playsinline autoplay preload="auto"></video></button>
+        <button class="thumb"><img src="media/anim/tenfold.webp" alt="17 effekt bir videoda" loading="lazy"></button>
         <h3>17 effekt bir videoda</h3>
         <p class="ref">Reference: <a href="https://www.tiktok.com/@tenfoldmarc/video/7702450797342231829" target="_blank" rel="noopener">@tenfoldmarc</a></p>
         <p hidden>Orbit, divar, UI dünyası, rəqəmsal zoom, telefon maketi, sayğac və daha çoxu: bir TikTok-dakı 17 effekti ardıcıl köçürdü.</p>
       </div>
       <div class="piece" data-t="kecid yazi 3d kamera">
-        <button class="thumb"><video src="media/multiclip.mp4" poster="media/poster/multiclip.jpg" aria-label="Çox-klipli montaj" muted loop playsinline autoplay preload="auto"></video></button>
+        <button class="thumb"><img src="media/anim/multiclip.webp" alt="Çox-klipli montaj" loading="lazy"></button>
         <h3>Çox-klipli montaj</h3>
         <p class="ref">Reference: <a href="https://www.instagram.com/p/DfRiG2YM5Bg/" target="_blank" rel="noopener">@beyinix.az</a></p>
         <p hidden>Üç ayrı çəkdiyim klipi reference-in temposuna və 3D başlıq kartlarına uyğun bir videoda birləşdirdi.</p>
       </div>
       <div class="piece" data-t="uzsuz qrafika yazi 3d">
-        <button class="thumb"><video src="media/faceless.mp4" poster="media/poster/faceless.jpg" aria-label="Üzsüz izah videosu" muted loop playsinline autoplay preload="auto"></video></button>
+        <button class="thumb"><img src="media/anim/faceless.webp" alt="Üzsüz izah videosu" loading="lazy"></button>
         <h3>Üzsüz izah videosu</h3>
         <p class="ref">Reference yoxdur, mövzudan yazılıb</p>
         <p hidden>Kamera görüntüsü olmadan: telefon maketi, etiketlər, söz divarı və 3D formalarla, mənim səsimlə hazırlanan tam video.</p>
       </div>
       <div class="piece" data-t="3d uzsuz yazi kamera kecid">
-        <button class="thumb"><video src="media/showcut.mp4" poster="media/poster/showcut.jpg" aria-label="3D vitrin: Effektlər" muted loop playsinline autoplay preload="auto"></video></button>
+        <button class="thumb"><img src="media/anim/showcut.webp" alt="3D vitrin: Effektlər" loading="lazy"></button>
         <h3>3D vitrin: Effektlər</h3>
         <p class="ref">Reference yoxdur, orijinal</p>
         <p hidden>Blender-də hazırlanan üzən 3D sözlər, işıq şüaları, zoom və keçidlərlə qısa üzsüz vitrin.</p>
       </div>
       <div class="piece" data-t="3d uzsuz qrafika kecid">
-        <button class="thumb"><video src="media/showmotion.mp4" poster="media/poster/showmotion.jpg" aria-label="3D vitrin: Hərəkət" muted loop playsinline autoplay preload="auto"></video></button>
+        <button class="thumb"><img src="media/anim/showmotion.webp" alt="3D vitrin: Hərəkət" loading="lazy"></button>
         <h3>3D vitrin: Hərəkət</h3>
         <p class="ref">Reference yoxdur, orijinal</p>
         <p hidden>3D yazılar, işıq topları və parıltılı başlıqlarla ikinci üzsüz vitrin.</p>
@@ -334,7 +334,7 @@ dialog::backdrop{background:rgba(8,7,9,.82)}
 <dialog id="lb" aria-label="Nümunə">
   <button class="x" aria-label="Bağla">×</button>
   <div class="lb">
-    <video id="lb-img" muted loop playsinline autoplay></video>
+    <img id="lb-img" alt="">
     <div><h3 id="lb-title"></h3><p id="lb-desc"></p><div class="pills" id="lb-tags"></div><p class="ref" id="lb-ref"></p></div>
   </div>
 </dialog>
@@ -382,8 +382,8 @@ dialog::backdrop{background:rgba(8,7,9,.82)}
 
   const lb = document.getElementById('lb');
   pieces.forEach(p => p.querySelector('.thumb').addEventListener('click', () => {
-    const img = p.querySelector('video');
-    const lbv = document.getElementById('lb-img'); lbv.src = img.currentSrc || img.src; lbv.setAttribute('aria-label', img.getAttribute('aria-label')); lbv.play().catch(()=>{});
+    const img = p.querySelector('.thumb img');
+    const lbi = document.getElementById('lb-img'); lbi.src = img.currentSrc || img.src; lbi.alt = img.alt;
     document.getElementById('lb-title').textContent = p.querySelector('h3').textContent;
     document.getElementById('lb-desc').textContent = p.querySelector('p[hidden]').textContent;
     const tags = document.getElementById('lb-tags');
@@ -392,7 +392,6 @@ dialog::backdrop{background:rgba(8,7,9,.82)}
     if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
   }));
   lb.querySelector('.x').addEventListener('click', () => lb.close());
-  lb.addEventListener('close', () => document.getElementById('lb-img').pause());
   lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 
   const tabs = [...document.querySelectorAll('.tabs button')];
@@ -417,11 +416,6 @@ dialog::backdrop{background:rgba(8,7,9,.82)}
     setTimeout(() => { b.textContent = UI[lang].copy; b.classList.remove('done'); }, 1800);
   }));
 
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.target.paused) e.target.play().catch(()=>{}); }), {rootMargin: '200px'});
-  document.querySelectorAll('.thumb video, .vs-row video').forEach(v => io.observe(v));
-  // phones in power-saving mode block autoplay: start the visible videos on the first touch
-  const kick = () => document.querySelectorAll('.thumb video, .vs-row video').forEach(v => { const r = v.getBoundingClientRect(); if (v.paused && r.bottom > 0 && r.top < innerHeight) v.play().catch(()=>{}); });
-  ['touchend', 'click', 'scrollend'].forEach(ev => addEventListener(ev, kick, {passive: true}));
   try { if (localStorage.getItem('sc-lang') === 'en') setLang('en'); } catch (e) {}
 }
 </script>
