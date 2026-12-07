@@ -9,6 +9,7 @@ Texniki bilik lazım deyil. Heç bir kod yazmırsan, hər şeyi süni intellektd
 - Kompüter: Apple Silicon çipli Mac (M1 və ya yeni) və ya Windows 10/11 64-bit
 - Ən azı **8 GB RAM** (16 GB tövsiyə olunur)
 - Ən azı **10 GB boş yer** (20 GB tövsiyə olunur)
+- Windows-da **CUDA dəstəkli NVIDIA qrafik kartı** tövsiyə olunur (fondan kəsmə və transkripsiya xeyli sürətlənir); məcburi deyil
 - **Claude** proqramı, içində **Claude Code** bölməsi ilə (ödənişli plan tələb olunur). Rəsmi saytdan yüklə: https://claude.com/download
 - İnternet (ilk quraşdırmada təxminən 5 GB yükləmə)
 

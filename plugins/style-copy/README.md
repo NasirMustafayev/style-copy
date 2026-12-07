@@ -51,7 +51,7 @@ No data is sent to any other service. Nothing is collected about you.
 - At least 10 GB free disk space (20 GB recommended; the tools take about 5 GB)
 - Claude Code on a paid Claude plan
 - Internet for setup (about 5 GB download)
-- No graphics card needed; Apple Silicon or an NVIDIA GPU makes it faster
+- GPU: not required, but on Windows an NVIDIA GPU with CUDA (RTX, 4 GB+ video memory) is recommended: background cutout and transcription run on it and are much faster
 
 ## Rules
 

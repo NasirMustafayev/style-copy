@@ -23,11 +23,11 @@ Everything runs on your own computer, so the computer matters: the stronger it i
 | **Computer** | Mac with Apple Silicon (M1 or newer), or Windows 10/11 64-bit | Mac with M1 Pro or stronger |
 | **Memory (RAM)** | 8 GB | 16 GB or more |
 | **Free disk space** | 10 GB | 20 GB (tools take ~5 GB, the rest is for your videos) |
-| **Graphics card** | Not needed | Apple Silicon, or NVIDIA on Windows, makes it faster |
+| **Graphics card (GPU)** | Not required: without one it runs on the processor, but slower | **Windows: an NVIDIA GPU with CUDA** (RTX, 4 GB+ video memory). Background cutout and transcription run on it and get much faster. AMD/Intel GPUs on Windows help a little. On Mac the M chip does this work |
 | **Account** | A paid Claude plan (with Claude Code) | |
 | **Internet** | Needed for the first setup (~5 GB download) and to fetch reference videos | |
 
-Tested on a MacBook Pro M1 Pro with 16 GB RAM. Windows, Linux and Intel Macs are **not tested yet** (Intel Macs will be slower). Optional extras: Blender for 3D (~1 GB more), the AI voice enhancer (~1.5 GB more).
+Tested on a MacBook Pro M1 Pro with 16 GB RAM. Windows (including NVIDIA/CUDA), Linux and Intel Macs are **not tested yet** (Intel Macs will be slower). Optional extras: Blender for 3D (~1 GB more), the AI voice enhancer (~1.5 GB more).
 
 ## 🚀 Install (3 ways)
 
@@ -139,11 +139,11 @@ Hər şey sənin kompüterində işləyir, ona görə kompüter önəmlidir: nə
 | **Kompüter** | Apple Silicon çipli Mac (M1 və ya yeni) və ya Windows 10/11 64-bit | M1 Pro və ya daha güclü Mac |
 | **Yaddaş (RAM)** | 8 GB | 16 GB və ya çox |
 | **Boş yer** | 10 GB | 20 GB (alətlər ~5 GB, qalanı videoların üçün) |
-| **Qrafik kart** | Lazım deyil | Apple Silicon və ya Windows-da NVIDIA işi sürətləndirir |
+| **Qrafik kart (GPU)** | Məcburi deyil: olmasa, prosessorda işləyir, amma daha yavaş | **Windows: CUDA dəstəkli NVIDIA GPU** (RTX, 4 GB+ video yaddaş). Fondan kəsmə və transkripsiya onda işləyir və xeyli sürətlənir. Windows-da AMD/Intel GPU bir az kömək edir. Mac-də bu işi M çipi görür |
 | **Hesab** | Claude-un ödənişli planı (Claude Code ilə) | |
 | **İnternet** | İlk quraşdırma (~5 GB yükləmə) və reference videoları yükləmək üçün | |
 
-MacBook Pro M1 Pro, 16 GB RAM üzərində yoxlanılıb. Windows, Linux və Intel Mac **hələ yoxlanılmayıb** (Intel Mac-də daha yavaş olacaq). İstəyə görə əlavələr: 3D üçün Blender (+~1 GB), AI səs təmizləyici (+~1,5 GB).
+MacBook Pro M1 Pro, 16 GB RAM üzərində yoxlanılıb. Windows (NVIDIA/CUDA daxil), Linux və Intel Mac **hələ yoxlanılmayıb** (Intel Mac-də daha yavaş olacaq). İstəyə görə əlavələr: 3D üçün Blender (+~1 GB), AI səs təmizləyici (+~1,5 GB).
 
 ### 🚀 Quraşdır (3 üsul)
 
